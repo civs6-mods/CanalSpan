@@ -39,13 +39,20 @@ if args.database:
         c.execute("DELETE FROM Buildings WHERE BuildingType GLOB 'BUILDING_CS_REPAIR_*'")
         c.execute("DELETE FROM Types WHERE Type GLOB 'PROJECT_CS_REPAIR_*' OR Type GLOB 'BUILDING_CS_REPAIR_*'")
         for table in ('District_ValidTerrains', 'Districts_XP2', 'Districts'):
-            c.execute(f"DELETE FROM {table} WHERE DistrictType GLOB 'DISTRICT_CS_CANAL_*' OR DistrictType IN ('DISTRICT_CS_WORKSITE_SEGMENT','DISTRICT_CS_LONG_CANAL')")
-        c.execute("DELETE FROM Types WHERE Type GLOB 'DISTRICT_CS_CANAL_*' OR Type IN ('DISTRICT_CS_WORKSITE_SEGMENT','DISTRICT_CS_LONG_CANAL')")
+            c.execute(f"DELETE FROM {table} WHERE DistrictType GLOB 'DISTRICT_CS_CANAL_*' OR DistrictType IN ('DISTRICT_CS_WORKSITE_SEGMENT','DISTRICT_CS_LONG_CANAL','DISTRICT_CS_LONG_CANAL_SEGMENT')")
+        c.execute("DELETE FROM Types WHERE Type GLOB 'DISTRICT_CS_CANAL_*' OR Type IN ('DISTRICT_CS_WORKSITE_SEGMENT','DISTRICT_CS_LONG_CANAL','DISTRICT_CS_LONG_CANAL_SEGMENT')")
         native = c.execute("SELECT * FROM Districts WHERE DistrictType='DISTRICT_CANAL'").fetchone()
+        native_xp2 = c.execute("SELECT * FROM Districts_XP2 WHERE DistrictType='DISTRICT_CANAL'").fetchone()
+        replacements = c.execute('SELECT * FROM DistrictReplaces ORDER BY CivUniqueDistrictType').fetchall()
         buildings = c.execute('SELECT * FROM Buildings ORDER BY BuildingType').fetchall()
         xp2 = c.execute('SELECT * FROM Buildings_XP2 ORDER BY BuildingType').fetchall()
         before_fk = set(c.execute('PRAGMA foreign_key_check'))
         c.executescript((SOURCE/'Data.sql').read_text(encoding='utf8'))
+        c.executescript((SOURCE/'Completed.sql').read_text(encoding='utf8'))
+        assert c.execute("SELECT * FROM Districts_XP2 WHERE DistrictType='DISTRICT_CANAL'").fetchone() == native_xp2
+        assert c.execute('SELECT * FROM DistrictReplaces ORDER BY CivUniqueDistrictType').fetchall() == replacements
+        assert c.execute("SELECT InternalOnly,RequiresPopulation,Maintenance,MaxPerPlayer FROM Districts WHERE DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'").fetchone()==(1,0,0,0)
+        assert c.execute("SELECT Canal FROM Districts_XP2 WHERE DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'").fetchone()==(1,)
         assert c.execute("SELECT * FROM Districts WHERE DistrictType='DISTRICT_CANAL'").fetchone() == native
         assert c.execute('SELECT * FROM Buildings ORDER BY BuildingType').fetchall() == buildings
         assert c.execute('SELECT * FROM Buildings_XP2 ORDER BY BuildingType').fetchall() == xp2
@@ -59,7 +66,7 @@ if args.database:
         assert c.execute("SELECT InternalOnly,RequiresPopulation,Maintenance FROM Districts WHERE DistrictType='DISTRICT_CS_WORKSITE_SEGMENT'").fetchone()==(1,0,0)
         assert c.execute("SELECT Canal FROM Districts_XP2 WHERE DistrictType='DISTRICT_CS_WORKSITE_SEGMENT'").fetchone()==(0,)
         assert c.execute("SELECT COUNT(*) FROM Districts WHERE (DistrictType GLOB 'DISTRICT_CS_CANAL_*' OR DistrictType='DISTRICT_CS_LONG_CANAL') AND MaxPerPlayer=0 AND InternalOnly=0").fetchone()==(13,)
-        report['data'] = {'construction_types': 12, 'human_entry_types':1, 'native_new_start_gate_types':13, 'internal_model_types':1, 'base_cost': base[0], 'native_canal_and_wonders_unchanged': True, 'new_foreign_key_errors': 0}
+        report['data'] = {'construction_types': 12, 'human_entry_types':1, 'native_new_start_gate_types':13, 'internal_model_types':2, 'independent_completed_type':True, 'base_cost': base[0], 'native_canal_and_wonders_unchanged': True, 'new_foreign_key_errors': 0}
         c.executescript((SOURCE/'Repair.sql').read_text(encoding='utf8'))
         assert c.execute("SELECT COUNT(*) FROM Projects WHERE ProjectType GLOB 'PROJECT_CS_REPAIR_*'").fetchone()[0]==108
         assert c.execute("SELECT COUNT(*) FROM Buildings WHERE BuildingType GLOB 'BUILDING_CS_REPAIR_*'").fetchone()[0]==108
@@ -80,12 +87,18 @@ with tempfile.TemporaryDirectory(prefix='canalspan-syntax-') as temp:
 icons = sqlite3.connect(':memory:')
 icons.executescript('CREATE TABLE IconDefinitions(Name TEXT PRIMARY KEY,"Index" INTEGER,Atlas TEXT);INSERT INTO IconDefinitions VALUES(\'ICON_DISTRICT_CANAL\',7,\'BASE\');')
 icons.executescript((SOURCE/'Icons.sql').read_text(encoding='utf8'))
-assert icons.execute('SELECT COUNT(*) FROM IconDefinitions').fetchone()[0] == 15
+assert icons.execute('SELECT COUNT(*) FROM IconDefinitions').fetchone()[0] == 16
 icons.executescript((SOURCE/'RepairIcons.sql').read_text(encoding='utf8'))
-assert icons.execute('SELECT COUNT(*) FROM IconDefinitions').fetchone()[0]==123
+assert icons.execute('SELECT COUNT(*) FROM IconDefinitions').fetchone()[0]==124
 for f in SOURCE.rglob('*'):
     if f.suffix in ('.xml', '.artdef', '.modinfo', '.dep'):
         ET.parse(f)
+art = ET.parse(SOURCE/'ArtDefs/Districts.artdef')
+district_art = next(e for e in art.findall('./m_RootCollections/Element')
+                    if e.find('m_CollectionName').get('text') == 'District')
+names = [e.find('m_Name').get('text') for e in district_art.findall('Element')]
+assert names.count('DISTRICT_CS_LONG_CANAL_SEGMENT') == 1
+assert 'DISTRICT_CANAL' not in names, 'Do not replace the original Canal art definition'
 manifest = ET.parse(SOURCE/'CanalSpan.modinfo')
 assert not manifest.findall('./InGameActions/ReplaceUIScript'), 'CanalSpan must decorate the active UI, not replace it'
 imports = {e.text for e in manifest.findall('./InGameActions/ImportFiles/File')}

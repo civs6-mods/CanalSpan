@@ -6,7 +6,7 @@ local function setup()
  state={};plots={};cities={};events={};fail=nil;multi=false;nextID=1
  Game={GetProperty=function(k)return clone(state[k])end,SetProperty=function(k,v)state[k]=clone(v)end}
  GameConfiguration={IsAnyMultiplayer=function()return multi end}
- GameInfo={Districts={DISTRICT_CANAL={Index=1}},Buildings={},Projects={}}
+ GameInfo={Districts={DISTRICT_CANAL={Index=1,DistrictType='DISTRICT_CANAL'},DISTRICT_CS_LONG_CANAL_SEGMENT={Index=91,DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'}},Buildings={},Projects={}}
  for n=1,3 do for s=1,36 do local index=n*100+s
   GameInfo.Buildings['BUILDING_CS_REPAIR_'..n..'_S'..s]={Index=index}
   local r={Index=index,ProjectType='PROJECT_CS_REPAIR_'..n..'_S'..s};GameInfo.Projects[r.ProjectType]=r;GameInfo.Projects[index]=r
@@ -32,7 +32,7 @@ local function makeCity(id,x,y,owner)
  cities[id]=c;return c
 end
 local function makePlot(c,x,y)
- local p={index=x*100+y,x=x,y=y,city=c.id,owner=c.owner,kind=1};plots[p.index]=p
+ local p={index=x*100+y,x=x,y=y,city=c.id,owner=c.owner,kind=91};plots[p.index]=p
  p.GetIndex=function(s)return s.index end;p.GetX=function(s)return s.x end;p.GetY=function(s)return s.y end;p.GetOwner=function(s)return s.owner end;p.GetDistrictType=function(s)return s.kind end
  local d={id=nextID,damaged=false};nextID=nextID+1
  d.GetID=function(s)return s.id end;d.GetType=function()return p.kind end;d.GetX=function()return p.x end;d.GetY=function()return p.y end
@@ -74,7 +74,7 @@ for n=2,3 do for segment=1,n do
 end end
 -- Two equal-length objects, another length and an old native single stay independent.
 setup();local c=makeCity(7,0,0);makePlot(c,0,0);plots[0].kind=0
-local a=route(c,3,10);local b=route(c,3,20);local short=route(c,2,30);local old=makePlot(c,41,2)
+local a=route(c,3,10);local b=route(c,3,20);local short=route(c,2,30);local old=makePlot(c,41,2);old.kind=1
 fire('LoadGameViewStateDone')
 for _,p in pairs(CanalSpan.EngineeringGroups(c))do assert(p.Anchor~=old.index)end
 old.district:SetPillaged(true)
@@ -120,4 +120,18 @@ repair(c,fresh(b));all(b,false);count=count+1
 setup();c=makeCity(7,0,0);makePlot(c,0,0);plots[0].kind=0;a=route(c,3,10)
 multi=true;plots[a.Plots[1]].district.damaged=true;fire('LoadGameViewStateDone');assert(not plots[a.Plots[2]].district.damaged);multi=false
 plots[a.Plots[2]].owner=1;plots[a.Plots[2]].city=99;repair(c,a);assert(plots[a.Plots[1]].district.damaged);count=count+1
+-- Old completed routes retain native identities without converting ordinary canals.
+setup();c=makeCity(7,0,0);makePlot(c,0,0);plots[0].kind=0;a=route(c,3,10)
+local saved=CanalSpan.EngineeringState();saved.Groups[a.ID].DistrictType=nil
+for _,i in ipairs(a.Plots)do plots[i].kind=1 end
+Game.SetProperty(CanalSpan.EngineeringKey,saved)
+local old=makePlot(c,41,2);old.kind=1;old.district:SetPillaged(true)
+fire('LoadGameViewStateDone');assert(CanalSpan.EngineeringValid(fresh(a),c))
+plots[a.Plots[2]].district:SetPillaged(true);all(a,true);repair(c,a);all(a,false);assert(old.district.damaged)
+for _,i in ipairs(a.Plots)do assert(plots[i].kind==1)end;count=count+1
+-- Same IDs with the wrong district type must not be adopted or repaired.
+setup();c=makeCity(7,0,0);makePlot(c,0,0);plots[0].kind=0;a=route(c,3,10)
+plots[a.Plots[2]].kind=1;plots[a.Plots[2]].district:SetPillaged(true)
+assert(not CanalSpan.EngineeringValid(fresh(a),c));assert(not plots[a.Plots[1]].district.damaged)
+repair(c,a);assert(plots[a.Plots[2]].district.damaged);count=count+1
 print('CS_ENGINEERING_PASS',count,'damage masks, immediate propagation, one-project repairs, isolated objects, reload failures, replacement, transfer, multiplayer')

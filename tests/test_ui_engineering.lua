@@ -34,4 +34,14 @@ for _,concise in ipairs({false,true})do
   assert(#data[concise and 'Projects' or 'ProjectItems']==3);cases=cases+1
  end
 end
+-- Independent routes never hide or disable the native canal repair row.
+plan.DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT';damaged=true;unmanaged=true;valid=true
+for _,concise in ipairs({false,true})do
+ local native={Type='DISTRICT_CANAL',Hash=1,Repair=true,IsPillaged=true,Enable=true,Disabled=false}
+ local hidden={Type='DISTRICT_CS_LONG_CANAL_SEGMENT',Hash=91,Repair=true}
+ local data={City=city,[concise and 'Districts' or 'DistrictItems']={native,hidden},DistrictPurchases={hidden,native},ProjectItems={{Type='PROJECT_CS_REPAIR_3_S1'}}}
+ local r=CanalSpan_FilterProductionData(data);local rows=r[concise and 'Districts' or 'DistrictItems']
+ assert(#rows==1 and rows[1]==native and native.Enable and not native.Disabled)
+ assert(#r.DistrictPurchases==1 and r.DistrictPurchases[1]==native);assert(#r.ProjectItems==1);cases=cases+1
+end
 print('CS_ENGINEERING_UI_PASS',cases,'stock/Concise projects, healthy hiding, native fallback, cache and foreign rows')

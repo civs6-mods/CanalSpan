@@ -1,6 +1,6 @@
 # 运河扩展 · CanalSpan
 
-[English](README.md) · **简体中文** · [下载 0.5.1 测试版](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [问题反馈](https://github.com/civs6-mods/CanalSpan/issues)
+[English](README.md) · **简体中文** · [上一版 0.5.1 下载](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [问题反馈](https://github.com/civs6-mods/CanalSpan/issues)
 
 **在《文明 VI》中修建跨越两格、三格陆地的运河。** 选好直线路线，交给城市生产，把整条运河作为一个工程建造和修复。
 
@@ -8,19 +8,21 @@
 - 保留原版 **单格运河**，玩家和 AI 都可以继续使用。
 - 每格都有施工模型；完工后任意一格被劫掠，全条一起受损，完成一个修复项目即可恢复全条。
 
-**0.5.1 · 单人测试版 · 需要《风云变幻》。** 纯 Lua/SQL/UI Mod，无 DLL 改动，无外部运行程序。游戏内支持简体中文和英文，目前尚未发布 Steam 创意工坊。
+**0.6.0 · 单人测试版 · 需要《风云变幻》。** 纯 Lua/SQL/UI Mod，无 DLL 改动，无外部运行程序。游戏内支持简体中文和英文，目前尚未发布 Steam 创意工坊。
 
 > 如果你喜欢规划更长的水道，欢迎点一个 **⭐ Star** 支持这个开源项目，谢谢！
 
 ## 实机效果
 
-两座城市之间的三格运河，保存重载后仍完整显示。截图来自游戏内测试地图，带有彩色透镜，并非概念效果图。
+使用独立区域的三格长运河：受损存档重载后，完成一个修复项目，三格一起恢复。截图来自游戏内测试地图。
 
-![连接两座城市的已完工三格运河](docs/images/city-endpoints.jpg)
+![统一修复后，三格独立运河模型完整](docs/images/independent-three-repaired.png)
 
-[更多截图与测试范围](docs/testing.md)
+[更多截图与 0.6.0 测试范围](docs/testing-0.6.0.md)
 
 ## 安装与使用
+
+本分支为 0.6.0，运行 `python tools/package.py` 生成安装包；下方 Release 链接仍是上一版 0.5.1。见 [0.6.0 验证记录](docs/testing-0.6.0.md)。
 
 1. 下载 [CanalSpan-0.5.1-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip)，退出游戏。
 2. 将包内 `CanalSpan` 文件夹放到 `Documents/My Games/Sid Meier's Civilization VI/Mods`，确认存在 `Mods/CanalSpan/CanalSpan.modinfo`。
@@ -31,7 +33,7 @@
 
 ## 可以建在哪里
 
-施工地块须是**同一城市已拥有、三环范围内的连续直线平地**。两端可以连接水域、己方城市或已完工且未受损的原版运河。资源、地貌、改良、其他区域和奇观会阻挡施工；可移除的障碍需先清理。
+施工地块须是**同一城市已拥有、三环范围内的连续直线平地**。两端可以连接水域、己方城市或已完工且未受损的普通运河或长运河。资源、地貌、改良、其他区域和奇观会阻挡施工；可移除的障碍需先清理。
 
 整条路线只有一个生产任务，两格、三格的基础造价分别为普通运河的 **2 倍、3 倍**。界面预估按当前普通运河报价计算，最终以实际生产队列为准。暂不支持转弯、分叉、跨城统一施工、丘陵和四格以上路线。
 
@@ -47,7 +49,7 @@
 | 联机 / 热座 | 已禁用 |
 | 杨广及指定原版运河的加成 | 长运河不自动继承这些能力；原有建造能力仍使用普通运河 |
 
-以上是已测的代表组合，不代表所有 Mod 组合。自然灾害、AI 主动安排修复和所有模型邻接关系尚未验收。完工后各格底层仍是原生区域，其他 Mod 的统计可能按格数计数。
+表中界面组合为 0.5.1 的实测记录，0.6.0 尚未重跑这些组合。以上是已测的代表组合，不代表所有 Mod 组合。自然灾害、AI 主动安排修复和所有模型邻接关系尚未验收。新建长运河的各格使用独立类型 `DISTRICT_CS_LONG_CANAL_SEGMENT`，不替换原版 `DISTRICT_CANAL`。通用区域统计仍可能按格数计数；升级前已完工的旧工程保留原生类型。
 
 <details>
 <summary>修复费用、旧存档和实现限制</summary>

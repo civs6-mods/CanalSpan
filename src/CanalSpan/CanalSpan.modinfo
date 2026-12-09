@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod id="364e2c42-a116-431a-8bdd-878925a22871" version="11">
+<Mod id="364e2c42-a116-431a-8bdd-878925a22871" version="12">
   <Properties>
     <Name>运河扩展 / Canal Extensions</Name>
     <Description>新增仅人类玩家可建造的两格、三格长运河。保留原版单格运河。单人测试版。</Description>
@@ -21,6 +21,7 @@
         <LoadOrder>2000100</LoadOrder>
       </Properties>
       <File>Data.sql</File>
+      <File>Completed.sql</File>
       <File>Repair.sql</File>
     </UpdateDatabase>
     <UpdateText id="CS_Text" criteria="GS">
@@ -62,7 +63,10 @@
       <File>CanalSpan_PlacementPicker.lua</File>
     </ImportFiles>
     <AddUserInterfaces id="CS_PlacementPicker" criteria="GS">
-      <Properties><Context>InGame</Context><LoadOrder>2000100</LoadOrder></Properties>
+      <Properties>
+        <Context>InGame</Context>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
       <File>CanalSpan_PlacementPicker.xml</File>
     </AddUserInterfaces>
   </InGameActions>
@@ -85,5 +89,6 @@
     <File>CanalSpan.dep</File>
     <File>ArtDefs/Districts.artdef</File>
     <File>LICENSE.txt</File>
+    <File>Completed.sql</File>
   </Files>
 </Mod>

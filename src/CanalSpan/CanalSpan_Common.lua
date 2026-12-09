@@ -1,8 +1,13 @@
--- Shared geometry. Completed extensions consist solely of DISTRICT_CANAL tiles.
+-- Shared geometry. New completed extensions use an independent district type.
 CanalSpan = {};
 local C = CanalSpan;
 C.Key = "CS_Extensions_v1";
 function C.Native() return GameInfo.Districts.DISTRICT_CANAL; end
+function C.Segment() return GameInfo.Districts.DISTRICT_CS_LONG_CANAL_SEGMENT; end
+-- Pre-0.6 records used native districts. Keep their saved identities intact.
+function C.EngineeringType(plan)
+    return GameInfo.Districts[plan.DistrictType or "DISTRICT_CANAL"];
+end
 function C.Type(n,d) return GameInfo.Districts["DISTRICT_CS_CANAL_"..n.."_D"..d]; end
 function C.Worksite() return GameInfo.Districts.DISTRICT_CS_WORKSITE_SEGMENT; end
 function C.OwnWorksite(city,plan,index)
@@ -29,9 +34,10 @@ function C.EngineeringCity(plan)
 end
 function C.EngineeringValid(plan,city)
     if plan.Invalid or not city or city:GetOwner()~=plan.Owner or city:GetID()~=plan.CityID then return false;end
+    local row=C.EngineeringType(plan);if not row then return false;end
     for i,index in ipairs(plan.Plots)do
         local p=Map.GetPlotByIndex(index);local d=p and CityManager.GetDistrictAt(p);
-        if not C.Belongs(p,city) or p:GetDistrictType()~=C.Native().Index or not d or not d:IsComplete()
+        if not C.Belongs(p,city) or p:GetDistrictType()~=row.Index or not d or not d:IsComplete()
             or d:GetID()~=plan.DistrictIDs[i] then return false;end
     end
     return true;
@@ -73,7 +79,9 @@ function C.Endpoint(p,city)
     if p:GetOwner()~=city:GetOwner() then return false;end
     if p:IsCity() then return true;end
     local district=CityManager.GetDistrictAt(p);
-    return p:GetDistrictType()==C.Native().Index and district and district:IsComplete() and not district:IsPillaged();
+    local kind=p:GetDistrictType();local segment=C.Segment();
+    return (kind==C.Native().Index or (segment and kind==segment.Index))
+        and district and district:IsComplete() and not district:IsPillaged();
 end
 function C.Clear(p,city,rootType)
     if not C.Belongs(p,city) or p:IsWater() or p:IsMountain() or p:IsHills() or p:IsNaturalWonder()

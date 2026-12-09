@@ -14,3 +14,4 @@ INSERT INTO IconDefinitions(Name,"Index",Atlas) SELECT 'ICON_DISTRICT_CS_CANAL_3
 INSERT INTO IconDefinitions(Name,"Index",Atlas) SELECT 'ICON_DISTRICT_CS_WORKSITE_SEGMENT',"Index",Atlas FROM IconDefinitions WHERE Name='ICON_DISTRICT_CANAL';
 
 INSERT INTO IconDefinitions(Name,"Index",Atlas) SELECT 'ICON_DISTRICT_CS_LONG_CANAL',"Index",Atlas FROM IconDefinitions WHERE Name='ICON_DISTRICT_CANAL';
+INSERT INTO IconDefinitions(Name,"Index",Atlas) SELECT 'ICON_DISTRICT_CS_LONG_CANAL_SEGMENT',"Index",Atlas FROM IconDefinitions WHERE Name='ICON_DISTRICT_CANAL';

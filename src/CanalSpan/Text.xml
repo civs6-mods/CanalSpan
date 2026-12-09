@@ -78,10 +78,10 @@
       <Text>Long Canal (3-tile construction)</Text>
     </Row>
     <Row Tag="LOC_CS_DISTRICT_DESCRIPTION" Language="zh_Hans_CN">
-      <Text>将整段陆地开凿为普通运河，造价按跨度计算。</Text>
+      <Text>将整段陆地开凿为独立长运河，造价按格数计算。</Text>
     </Row>
     <Row Tag="LOC_CS_DISTRICT_DESCRIPTION" Language="en_US">
-      <Text>Excavates the selected route into ordinary Canal districts. Production scales with length.</Text>
+      <Text>Excavates the selected route into an independent Long Canal. Production scales with length.</Text>
     </Row>
     <Row Tag="LOC_CS_PANEL_HELP" Language="zh_Hans_CN">
       <Text>支持 1～3 格直线运河。点击高亮陆地预览整段。扩展段须为本城三环内无资源、地貌或改良的平地；两端连接水域、己方城市或已完工运河。</Text>
@@ -96,10 +96,10 @@
       <Text>Build a {1_Num}-tile Canal</Text>
     </Row>
     <Row Tag="LOC_CS_CONFIRM_BODY" Language="zh_Hans_CN">
-      <Text>整段造价：{1_Num} [ICON_Production] 生产力。[NEWLINE]连接 A（{2_Num}, {3_Num}）与 B（{4_Num}, {5_Num}）。高亮地块为整条水道。[NEWLINE]完工后每格均为普通运河，没有奇观奖励。</Text>
+      <Text>整段造价：{1_Num} [ICON_Production] 生产力。[NEWLINE]连接 A（{2_Num}, {3_Num}）与 B（{4_Num}, {5_Num}）。高亮地块为整条水道。[NEWLINE]完工后为独立长运河区域，不继承仅针对原版运河的能力。</Text>
     </Row>
     <Row Tag="LOC_CS_CONFIRM_BODY" Language="en_US">
-      <Text>Total cost: {1_Num} [ICON_Production] Production.[NEWLINE]Connects A ({2_Num}, {3_Num}) to B ({4_Num}, {5_Num}). Highlighted tiles form the route.[NEWLINE]Each completed tile is an ordinary Canal, without wonder bonuses.</Text>
+      <Text>Total cost: {1_Num} [ICON_Production] Production.[NEWLINE]Connects A ({2_Num}, {3_Num}) to B ({4_Num}, {5_Num}). Highlighted tiles form the route.[NEWLINE]Completed tiles are independent Long Canal districts; abilities targeting only the standard Canal do not apply.</Text>
     </Row>
     <Row Tag="LOC_CS_PICK_ROUTE" Language="zh_Hans_CN">
       <Text>选择运河路线</Text>

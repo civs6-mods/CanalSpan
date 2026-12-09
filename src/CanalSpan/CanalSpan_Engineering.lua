@@ -1,4 +1,4 @@
--- One persistent engineering object, multiple native canal districts.
+-- One persistent engineering object, multiple independent canal districts.
 -- Pure gameplay Lua: no engine hooks, replacement districts or external process.
 local C=CanalSpan;
 local syncing=false;
@@ -41,14 +41,14 @@ function C.RegisterEngineering(city,route)
     end
     local ids={};for i,index in ipairs(route.Plots)do
         local p=Map.GetPlotByIndex(index);local d=p and CityManager.GetDistrictAt(p);
-        assert(C.Belongs(p,city) and p:GetDistrictType()==C.Native().Index and d and d:IsComplete(),"Incomplete engineering object");
+        assert(C.Belongs(p,city) and p:GetDistrictType()==C.Segment().Index and d and d:IsComplete(),"Incomplete engineering object");
         local other=FindMember(state,index,d:GetID());assert(not other or other.Invalid,"Canal tile already belongs to an object");
         ids[i]=d:GetID();
     end
     local id=tostring(state.NextID);state.NextID=state.NextID+1;
     local plan={ID=id,Owner=city:GetOwner(),CityID=city:GetID(),CityX=city:GetX(),CityY=city:GetY(),
         Anchor=route.Anchor,Span=#route.Plots,Direction=route.Direction,Start=route.Start,Finish=route.Finish,
-        Plots={},DistrictIDs=ids,Slot=Allocate(state,city),Pillaged=false};
+        Plots={},DistrictIDs=ids,DistrictType=C.Segment().DistrictType,Slot=Allocate(state,city),Pillaged=false};
     for i,index in ipairs(route.Plots)do plan.Plots[i]=index end
     state.Groups[id]=plan;Store(state);return plan;
 end
@@ -90,7 +90,7 @@ local function Reload()
 end
 local function DamageChanged(owner,id,cityID,x,y)
     local p=Map.GetPlot(x,y);local d=p and CityManager.GetDistrictAt(p);
-    if not d or p:GetDistrictType()~=C.Native().Index or not d:IsComplete()then return;end
+    if not d or not d:IsComplete()then return;end
     local city=C.EngineeringCity({Owner=owner,CityID=cityID});if not city then return;end
     local state=C.EngineeringState();local plan=FindMember(state,p:GetIndex(),id);
     if not plan then return;end
@@ -123,10 +123,10 @@ local function Transfer(owner,cityID)
     for _,plan in pairs(state.Groups)do
         if plan.Owner~=owner and (not plan.Invalid or plan.TransferPending) and plan.CityX==city:GetX() and plan.CityY==city:GetY()then
             -- Only an explicit whole-city transfer may rebind native IDs.
-            local ids={};local valid=true;
+            local ids={};local row=C.EngineeringType(plan);local valid=row~=nil;
             for i,index in ipairs(plan.Plots)do
                 local p=Map.GetPlotByIndex(index);local d=p and CityManager.GetDistrictAt(p);
-                if not C.Belongs(p,city) or p:GetDistrictType()~=C.Native().Index or not d or not d:IsComplete()then valid=false;break end
+                if not row or not C.Belongs(p,city) or p:GetDistrictType()~=row.Index or not d or not d:IsComplete()then valid=false;break end
                 ids[i]=d:GetID();
             end
             if valid then
@@ -144,4 +144,4 @@ Events.DistrictRemovedFromMap.Add(function(...)Guard(Removed,...);end);
 Events.CityTransfered.Add(function(...)Guard(Transfer,...);end);
 Events.PlayerTurnActivated.Add(function(...)Guard(ScanPlayer,...);end);
 Events.LoadGameViewStateDone.Add(function()Guard(Reload);end);
-print("[CanalSpan] 0.4.0 whole-canal engineering loaded");
+print("[CanalSpan] 0.6.0 whole-canal engineering loaded");

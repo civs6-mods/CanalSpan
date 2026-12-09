@@ -1,4 +1,4 @@
-# Canal Extensions / 运河扩展 — 0.5.1 preview
+# Canal Extensions / 运河扩展 — 0.6.0 preview
 
 Requires Civilization VI: Gathering Storm. Single-player only. Pure Lua/SQL/UI mod; no DLL or external runtime.
 
@@ -12,9 +12,9 @@ Use the original Canal for one tile. Human players can choose Long Canal for a s
 
 单格使用原版「运河」，人类玩家可选「长运河」修建两格、三格直线工程，基础造价为原版运河的格数倍。路线须在同一城市已拥有的三环内，使用清空的平地与合法端点。任意一格被劫掠则全条受损，一个修复项目恢复全条。AI 仍建造原版单格。
 
-0.5.1 fixes repair eligibility after city capture. Multiplayer/hotseat are disabled. Yang Guang/targeted policy bonuses and natural disasters have not been verified. This package is a preview and is not a Steam Workshop publication.
+0.6.0 gives newly completed Long Canals their own district type. Native Canal definitions remain unchanged. Old completed routes retain their saved types. Multiplayer/hotseat are disabled. Abilities targeting only the native Canal do not apply to new Long Canals. Natural disasters and UI-mod combinations have not been verified on this version. This package is a preview and is not a Steam Workshop publication.
 
-0.5.1 修复夺城后修复项目置灰的问题。联机和热座禁用；杨广、指定运河的政策加成、自然灾害未验收。本包为测试版，未发布 Steam 工坊。
+0.6.0 将新完工长运河拆为独立区域类型，保留原版运河定义。旧存档已完工工程不批量转换。联机和热座禁用；仅指定原版运河的能力不作用于新长运河；本版的自然灾害、界面 Mod 组合尚未实机复验。本包为测试版，未发布 Steam 工坊。
 
 [English documentation](https://github.com/civs6-mods/CanalSpan/blob/main/README.md) · [中文说明](https://github.com/civs6-mods/CanalSpan/blob/main/README.zh-CN.md) · [Validation / 测试范围](https://github.com/civs6-mods/CanalSpan/blob/main/docs/testing.md) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 

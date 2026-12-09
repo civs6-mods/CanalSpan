@@ -43,12 +43,13 @@ end
 -- still throw. Roll back only our attempted canal tiles, never other contents.
 local function Recover(city,key,plan)
     local journal=plan.Conversion;if not journal then return true;end
+    local row=C.EngineeringType(journal);if not row then return false;end
     C.ForgetEngineering(plan.Anchor);
     for _,index in ipairs(plan.Plots)do
         if journal.Attempted[tostring(index)] then
             local plot=Map.GetPlotByIndex(index);
             if not C.Belongs(plot,city) then return false;end
-            if plot:GetDistrictType()==C.Native().Index then
+            if plot:GetDistrictType()==row.Index then
                 CityManager.DestroyDistrict(CityManager.GetDistrictAt(plot));
             end
             if plot:GetDistrictType()~=-1 then return false;end
@@ -67,15 +68,16 @@ local function Recover(city,key,plan)
 end
 
 local function Convert(city,key,plan)
-    local journal={Attempted={},RootRemoved=false};plan.Conversion=journal;Save(city,key,plan);
+    local row=assert(C.Segment(),"Missing completed long-canal data");
+    local journal={Attempted={},RootRemoved=false,DistrictType=row.DistrictType};plan.Conversion=journal;Save(city,key,plan);
     -- Keep the fully paid worksite until the other segments have been created.
     -- Event callbacks are guarded; the journal also survives save/load.
     local function Create(index)
         journal.Attempted[tostring(index)]=true;Save(city,key,plan);
-        city:GetBuildQueue():CreateIncompleteDistrict(C.Native().Index,index,100);
+        city:GetBuildQueue():CreateIncompleteDistrict(row.Index,index,100);
         local plot=Map.GetPlotByIndex(index);local district=CityManager.GetDistrictAt(plot);
-        assert(C.Belongs(plot,city) and plot:GetDistrictType()==C.Native().Index
-            and district and district:IsComplete(),"Native canal creation failed");
+        assert(C.Belongs(plot,city) and plot:GetDistrictType()==row.Index
+            and district and district:IsComplete(),"Long canal creation failed");
     end
     for i=2,#plan.Plots do RemoveWorksite(city,plan,plan.Plots[i]);Create(plan.Plots[i]);end
     journal.RootRemoved=true;Save(city,key,plan);
@@ -85,7 +87,7 @@ local function Convert(city,key,plan)
     Create(plan.Anchor);
     C.RegisterEngineering(city,plan);
     Save(city,key,nil);
-    print("[CanalSpan] Completed ordinary canals",city:GetOwner(),city:GetID(),plan.Span,key);
+    print("[CanalSpan] Completed independent long canal",city:GetOwner(),city:GetID(),plan.Span,key);
 end
 
 local function Process(city,anchor,n,d)
@@ -184,4 +186,4 @@ Events.DistrictBuildProgressChanged.Add(Changed);
 Events.PlayerTurnActivated.Add(Retry);
 Events.LoadGameViewStateDone.Add(function()for owner=0,63 do if Players[owner]then Retry(owner);end end end);
 include("CanalSpan_Engineering");
-print("[CanalSpan] 0.5.0 human long-canal construction loaded");
+print("[CanalSpan] 0.6.0 independent long-canal construction loaded");

@@ -1,7 +1,8 @@
 -- Real gameplay code with engine failures injected at each conversion stage.
 local source='src/CanalSpan/'
 local native={Index=1,DistrictType='DISTRICT_CANAL'}
-local districts={DISTRICT_CANAL=native,[1]=native}
+local segment={Index=91,DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'}
+local districts={DISTRICT_CANAL=native,[1]=native,DISTRICT_CS_LONG_CANAL_SEGMENT=segment,[91]=segment}
 for n=2,3 do for d=0,5 do
  local row={Index=n*10+d,DistrictType='DISTRICT_CS_CANAL_'..n..'_D'..d}
  districts[row.Index]=row;districts[row.DistrictType]=row
@@ -70,7 +71,7 @@ local function finish(root)
  root.complete=true;fire('DistrictBuildProgressChanged',0,99,7,root.x,root.y,root.district)
 end
 local function completed(plan)
- for _,i in ipairs(plan.Plots)do local p=Map.GetPlotByIndex(i);assert(p.district==1 and p.complete)end
+ for _,i in ipairs(plan.Plots)do local p=Map.GetPlotByIndex(i);assert(p.district==91 and p.complete)end
  assert(next(CanalSpan.Records(city))==nil)
  local groups=CanalSpan.EngineeringGroups(city);local found=0;for _,group in pairs(groups)do if not group.Invalid then assert(CanalSpan.EngineeringValid(group,city));assert(group.Span==plan.Span);found=found+1 end end;assert(found==1)
 end
@@ -94,7 +95,7 @@ end
 -- Every segment can fail before or after creation; no half route is left behind.
 for _,stage in ipairs({'before','after'})do for segment=1,3 do
  local root,plan=fixture(3,0);start(root,plan);local failed=false
- fail=function(s,k,i)if not failed and s==stage and k==1 and i==plan.Plots[segment] then failed=true;return true end end
+ fail=function(s,k,i)if not failed and s==stage and k==91 and i==plan.Plots[segment] then failed=true;return true end end
  finish(root);assert(failed and root.district==CanalSpan.Type(3,0).Index and root.complete)
  for i=2,3 do assert(Map.GetPlotByIndex(plan.Plots[i]).district==-1 or CanalSpan.OwnWorksite(city,CanalSpan.Records(city)[tostring(root.index)],plan.Plots[i]))end
  assert(CanalSpan.Records(city)[tostring(root.index)].Blocked)
@@ -108,7 +109,7 @@ assert(CanalSpan.Records(city)[tostring(root.index)].Conversion)
 fail=nil;reload();fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
 -- A failed rollback must not overwrite a foreign district or consume another route.
 root,plan=fixture(3,0);start(root,plan)
-fail=function(s,k,i)return (s=='before' and i==plan.Plots[3]) or (s=='destroy' and k==1) end
+fail=function(s,k,i)return (s=='before' and i==plan.Plots[3]) or (s=='destroy' and k==91) end
 finish(root);assert(CanalSpan.Records(city)[tostring(root.index)].Conversion)
 local middle=Map.GetPlotByIndex(plan.Plots[2]);middle.district=99;fail=nil
 reload();fire('PlayerTurnActivated',0);assert(middle.district==99 and root.complete)
@@ -135,11 +136,11 @@ assert(not CanalSpan.Find(city,root,3,0,false));Map.GetAdjacentPlot=adjacent;cas
 -- Exhaust the supported endpoint categories for BOTH directed ends, lengths,
 -- directions, and every occupied segment. This proves logic, not rendering.
 local matrix=0
-for n=2,3 do for d=0,5 do for _,a in ipairs({'water','city','canal'})do for _,b in ipairs({'water','city','canal'})do
+for n=2,3 do for d=0,5 do for _,a in ipairs({'water','city','canal','long'})do for _,b in ipairs({'water','city','canal','long'})do
  local root,plan=fixture(n,d)
  for i,kind in ipairs({a,b})do
   local p=Map.GetPlotByIndex(i==1 and plan.Start or plan.Finish)
-  p.water=kind=='water';p.isCity=kind=='city';p.district=kind=='canal' and 1 or -1;p.complete=true
+  p.water=kind=='water';p.isCity=kind=='city';p.district=kind=='canal' and 1 or kind=='long' and 91 or -1;p.complete=true
  end
  plan=assert(CanalSpan.Find(city,root,n,d,false),'endpoint matrix')
  for _,index in ipairs(plan.Plots)do
@@ -154,11 +155,11 @@ for n=2,3 do for d=0,5 do for _,a in ipairs({'water','city','canal'})do for _,b 
  start(root,plan);finish(root);completed(plan);assert(created==n)
  matrix=matrix+1;cases=cases+1
 end end end end
-assert(matrix==108)
+assert(matrix==192)
 local recoveryMatrix=0
 for n=2,3 do for d=0,5 do for _,stage in ipairs({'before','after'})do for segment=1,n do
  local root,plan=fixture(n,d);start(root,plan);local failed=false
- fail=function(s,k,i)if not failed and s==stage and k==1 and i==plan.Plots[segment]then failed=true;return true end end
+ fail=function(s,k,i)if not failed and s==stage and k==91 and i==plan.Plots[segment]then failed=true;return true end end
  finish(root);assert(failed and root.district==CanalSpan.Type(n,d).Index and root.complete)
  for i=2,n do assert(Map.GetPlotByIndex(plan.Plots[i]).district==-1 or CanalSpan.OwnWorksite(city,CanalSpan.Records(city)[tostring(root.index)],plan.Plots[i]))end
  fail=nil;reload();fire('PlayerTurnActivated',0);completed(plan)
@@ -227,5 +228,19 @@ local previewCity={GetBuildQueue=function()return {
 assert(CanalSpan.PreviewCost(previewCity,3)==2430 and CanalSpan.PreviewTurns(previewCity,3)==21)
 quoted=-1;assert(CanalSpan.PreviewTurns(previewCity,3)==-1)
 quoted=0;assert(CanalSpan.PreviewTurns(previewCity,3)==-1);cases=cases+1
+-- Resume a pre-0.6 partial conversion using its native journal, then finish as independent.
+root,plan=fixture(3,0);start(root,plan);root.complete=true
+local oldPlan=CanalSpan.Records(city)[tostring(root.index)]
+local middle=Map.GetPlotByIndex(plan.Plots[2]);middle.district=1;middle.complete=true
+oldPlan.Conversion={Attempted={[tostring(middle.index)]=true},RootRemoved=false}
+props[CanalSpan.Key]={[tostring(root.index)]=clone(oldPlan)}
+reload();fire('LoadGameViewStateDone');completed(plan);cases=cases+1
+-- A new journal must never delete a native canal substituted by another mod.
+root,plan=fixture(3,0);start(root,plan)
+fail=function(s,k,i)return (s=='before' and i==plan.Plots[3]) or (s=='destroy' and k==91) end
+finish(root);local saved=CanalSpan.Records(city)[tostring(root.index)];assert(saved.Conversion.DistrictType==segment.DistrictType)
+local middle=Map.GetPlotByIndex(plan.Plots[2]);middle.district=1;fail=nil
+reload();fire('PlayerTurnActivated',0);assert(middle.district==1 and root.complete)
+middle.district=-1;fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
 print('CS_MATRIX_PASS',matrix,'endpoint combinations',recoveryMatrix,'conversion failure points')
 print('CS_TESTS_PASS',cases,'geometry, obstruction, rollback, reload, native and multiplayer cases')

@@ -1,6 +1,6 @@
 # Canal Extensions · CanalSpan
 
-**English** · [简体中文](README.zh-CN.md) · [Download 0.5.1 preview](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](README.zh-CN.md) · [Previous 0.5.1 download](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
 **Connect waterways across two or three land tiles in Civilization VI.** Choose a straight route, build it through city production, and manage the completed canal as one construction and repair project.
 
@@ -8,19 +8,21 @@
 - Keep the original **one-tile Canal** available to both humans and AI.
 - See a construction model on every tile. Pillaging any completed segment damages the whole route; one repair project restores it.
 
-**0.5.1 · Single-player preview · Gathering Storm required.** Pure Lua/SQL/UI mod, with no DLL changes or external runtime. In-game text supports English and Simplified Chinese. Not yet on Steam Workshop.
+**0.6.0 · Single-player preview · Gathering Storm required.** Pure Lua/SQL/UI mod, with no DLL changes or external runtime. In-game text supports English and Simplified Chinese. Not yet on Steam Workshop.
 
 > Enjoy planning longer waterways? A **⭐ Star** is a simple way to support this open-source project. Thank you!
 
 ## See it in game
 
-A completed three-tile route between two cities, still intact after saving and reloading. This is an in-game QA map with a colored lens, not a rendered concept image.
+A three-tile route using independent canal districts, fully restored by one repair project after reloading a damaged save. This screenshot is from the in-game QA map.
 
-![A completed three-tile canal connecting two cities](docs/images/city-endpoints.jpg)
+![Three independent canal segments after unified repair](docs/images/independent-three-repaired.png)
 
-[More screenshots and test coverage](docs/testing.md)
+[More screenshots and 0.6.0 test coverage](docs/testing-0.6.0.md)
 
 ## Installation & use
+
+This branch contains 0.6.0. Build its installable ZIP with `python tools/package.py`; the release link below still points to the previous 0.5.1 build. See [0.6.0 validation](docs/testing-0.6.0.md).
 
 1. Download [CanalSpan-0.5.1-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) and exit the game.
 2. Extract its `CanalSpan` folder into `Documents/My Games/Sid Meier's Civilization VI/Mods`. Check that `Mods/CanalSpan/CanalSpan.modinfo` exists.
@@ -31,13 +33,13 @@ When upgrading, replace the previous local copy; do not keep two installations w
 
 ## Where you can build
 
-Use a straight line of clear flat land owned by the **same city**, within its three-tile radius. Water, friendly cities or completed healthy native canals can serve as endpoints. Resources, features, improvements, other districts and wonders block the construction tiles; clear removable obstacles first.
+Use a straight line of clear flat land owned by the **same city**, within its three-tile radius. Water, friendly cities or completed healthy ordinary or Long Canals can serve as endpoints. Resources, features, improvements, other districts and wonders block the construction tiles; clear removable obstacles first.
 
 Two- and three-tile routes have one production task with base costs of **2× and 3×** the ordinary canal. The UI estimate scales the current ordinary-canal quote; the actual production queue is authoritative. Turns, branches, cross-city construction, hills and four or more tiles are not supported.
 
 ## Compatibility
 
-| Environment | Current scope |
+| Environment | Scope (UI combinations tested on 0.5.1) |
 | --- | --- |
 | Gathering Storm, single-player | Construction, repair, save/reload and representative native movement checks passed |
 | HD v2.2 + BridgeSpan v53 | Three-tile construction, pause/resume, completion and whole-route repair tested |
@@ -47,7 +49,7 @@ Two- and three-tile routes have one production task with base costs of **2× and
 | Multiplayer / hotseat | Disabled |
 | Yang Guang and bonuses targeting the native Canal | Long Canal does not automatically inherit these abilities; use the ordinary Canal for their original construction rules |
 
-These are representative combinations, not a guarantee for every mod stack. Natural disasters, autonomous AI repair scheduling and every possible model adjacency remain unverified. Completed segments are native districts, so other mods may count each underlying tile.
+The UI combinations above were tested on 0.5.1; they have not been repeated on 0.6.0. These are representative combinations, not a guarantee for every mod stack. Natural disasters, autonomous AI repair scheduling and every possible model adjacency remain unverified. New completed segments use `DISTRICT_CS_LONG_CANAL_SEGMENT`, without replacing `DISTRICT_CANAL`. General district counters may still count each tile. Saved pre-0.6 completed routes retain their original native types.
 
 <details>
 <summary>Repair costs, old saves and implementation limits</summary>

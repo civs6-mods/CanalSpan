@@ -32,7 +32,7 @@ local function filterDistricts(city,queue,items,combined,canExtend)
     local visible,changed={},false;
     for _,original in ipairs(items)do
         local item=original;local name=itemType(item);local keep=true;
-        if name=="DISTRICT_CS_WORKSITE_SEGMENT" or name=="DISTRICT_CS_LONG_CANAL" then keep=false;
+        if name=="DISTRICT_CS_WORKSITE_SEGMENT" or name=="DISTRICT_CS_LONG_CANAL" or name=="DISTRICT_CS_LONG_CANAL_SEGMENT" then keep=false;
         elseif name and type(item.Hash)=="number" and C.Decode(name)then
             keep=queue:HasBeenPlaced(item.Hash);
             if keep then
@@ -66,17 +66,18 @@ local function filterPurchases(items)
     local visible = {};
     for _, item in ipairs(items) do
         local name = itemType(item);
-        if name~="DISTRICT_CS_WORKSITE_SEGMENT" and name~="DISTRICT_CS_LONG_CANAL" and not (name and C.Decode(name)) then visible[#visible + 1] = item; end
+        if name~="DISTRICT_CS_WORKSITE_SEGMENT" and name~="DISTRICT_CS_LONG_CANAL" and name~="DISTRICT_CS_LONG_CANAL_SEGMENT" and not (name and C.Decode(name)) then visible[#visible + 1] = item; end
     end
     return #visible ~= #items and visible or items;
 end
 local function engineeringRepairs(city,standard,combined,projects)
     if not Game or type(Game.GetProperty)~="function" or not C.EngineeringGroups then return standard,combined,projects;end
-    local repairs,covered={},{};local any=false;
+    local repairs,covered={},{};local any=false;local legacy=false;
     for _,plan in pairs(C.EngineeringGroups(city))do
         if C.EngineeringValid(plan,city)then
-            for _,index in ipairs(plan.Plots)do covered[index]=true end
-            if plan.Pillaged and not plan.Pending then repairs[C.RepairProject(plan)]=plan;any=true;end
+            local native=not plan.DistrictType or plan.DistrictType=="DISTRICT_CANAL";
+            if native then legacy=true;for _,index in ipairs(plan.Plots)do covered[index]=true end end
+            if plan.Pillaged and not plan.Pending then repairs[C.RepairProject(plan)]=plan;if native then any=true end end
         end
     end
     local unmanaged=false;
@@ -84,7 +85,7 @@ local function engineeringRepairs(city,standard,combined,projects)
         if d:GetType()==C.Native().Index and d:IsPillaged() and not covered[Map.GetPlot(d:GetX(),d:GetY()):GetIndex()]then unmanaged=true;end
     end
     local function districts(items,concise)
-        if not isList(items)then return items;end
+        if not legacy or not isList(items)then return items;end
         local result,changed={},false;
         for _,item in ipairs(items)do
             if itemType(item)=="DISTRICT_CANAL" and (item.Repair or item.IsPillaged)then
