@@ -1,0 +1,671 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CS_REPAIR_DESCRIPTION" Language="zh_Hans_CN">
+      <Text>修复整条运河，统一恢复所有河段的外观与通航。修复基础生产力为整条运河基础造价的40%，随游戏速度调整。</Text>
+    </Row>
+    <Row Tag="LOC_CS_REPAIR_DESCRIPTION" Language="en_US">
+      <Text>Repair the entire canal and restore every segment. Base production is 40% of the full canal base cost, scaled by game speed.</Text>
+    </Row>
+    <Row Tag="LOC_CS_REPAIR_POSITION" Language="zh_Hans_CN">
+      <Text>修复{1_Num}格运河（{2_Num}, {3_Num}）</Text>
+    </Row>
+    <Row Tag="LOC_CS_REPAIR_POSITION" Language="en_US">
+      <Text>Repair {1_Num}-tile canal ({2_Num}, {3_Num})</Text>
+    </Row>
+    <Row Tag="LOC_CS_REPAIR_UNMANAGED_WAIT" Language="zh_Hans_CN">
+      <Text>请先完成本城的整条运河修复，再修复失去工程关联的独立区域。</Text>
+    </Row>
+    <Row Tag="LOC_CS_REPAIR_UNMANAGED_WAIT" Language="en_US">
+      <Text>Complete whole-canal repairs in this city before repairing ungrouped districts.</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S1_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S1_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S2_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S2_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S3_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S3_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S4_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S4_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S5_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S5_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S6_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S6_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S7_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S7_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S8_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S8_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S9_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S9_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S10_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S10_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S11_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S11_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S12_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S12_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S13_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S13_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S14_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S14_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S15_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S15_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S16_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S16_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S17_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S17_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S18_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S18_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S19_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S19_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S20_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S20_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S21_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S21_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S22_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S22_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S23_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S23_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S24_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S24_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S25_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S25_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S26_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S26_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S27_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S27_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S28_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S28_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S29_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S29_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S30_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S30_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S31_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S31_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S32_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S32_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S33_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S33_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S34_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S34_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S35_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S35_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S36_NAME" Language="zh_Hans_CN">
+      <Text>修复1格运河 #36</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_1_S36_NAME" Language="en_US">
+      <Text>Repair 1-tile canal #36</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S1_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S1_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S2_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S2_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S3_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S3_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S4_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S4_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S5_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S5_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S6_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S6_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S7_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S7_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S8_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S8_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S9_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S9_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S10_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S10_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S11_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S11_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S12_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S12_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S13_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S13_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S14_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S14_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S15_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S15_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S16_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S16_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S17_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S17_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S18_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S18_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S19_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S19_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S20_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S20_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S21_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S21_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S22_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S22_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S23_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S23_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S24_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S24_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S25_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S25_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S26_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S26_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S27_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S27_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S28_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S28_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S29_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S29_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S30_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S30_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S31_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S31_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S32_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S32_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S33_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S33_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S34_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S34_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S35_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S35_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S36_NAME" Language="zh_Hans_CN">
+      <Text>修复2格运河 #36</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_2_S36_NAME" Language="en_US">
+      <Text>Repair 2-tile canal #36</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S1_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S1_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #1</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S2_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S2_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #2</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S3_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S3_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #3</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S4_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S4_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #4</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S5_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S5_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #5</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S6_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S6_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #6</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S7_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S7_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #7</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S8_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S8_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #8</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S9_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S9_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #9</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S10_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S10_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #10</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S11_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S11_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #11</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S12_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S12_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #12</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S13_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S13_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #13</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S14_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S14_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #14</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S15_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S15_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #15</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S16_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S16_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #16</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S17_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S17_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #17</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S18_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S18_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #18</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S19_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S19_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #19</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S20_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S20_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #20</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S21_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S21_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #21</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S22_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S22_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #22</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S23_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S23_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #23</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S24_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S24_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #24</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S25_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S25_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #25</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S26_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S26_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #26</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S27_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S27_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #27</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S28_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S28_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #28</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S29_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S29_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #29</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S30_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S30_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #30</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S31_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S31_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #31</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S32_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S32_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #32</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S33_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S33_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #33</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S34_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S34_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #34</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S35_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S35_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #35</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S36_NAME" Language="zh_Hans_CN">
+      <Text>修复3格运河 #36</Text>
+    </Row>
+    <Row Tag="LOC_PROJECT_CS_REPAIR_3_S36_NAME" Language="en_US">
+      <Text>Repair 3-tile canal #36</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

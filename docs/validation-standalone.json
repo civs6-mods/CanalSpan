@@ -1,0 +1,47 @@
+{
+  "lua": [
+    "CS_TESTS_PASS\t212\tgeometry, obstruction, rollback, reload, native and multiplayer cases",
+    "CS_ENGINEERING_PASS\t88\tdamage masks, immediate propagation, one-project repairs, isolated objects, reload failures, replacement, transfer, multiplayer",
+    "CS_ENGINEERING_UI_PASS\t8\tstock/Concise projects, healthy hiding, native fallback, cache and foreign rows",
+    "CS_PRODUCTION_PASS\t16\thuman/AI, unlock, route, stock/Concise, native preservation, cache and provider cases",
+    "CS_UI_ADDON_PASS: 24 bridge-order/provider/event combinations; native input, both placements, duplicate install, reload and fallback",
+    "CS_PICKER_PASS\t4\tinitial visibility, normal input, modal opening, modal closing",
+    "CS_START_UI_PASS\t5\tnative forwarding, stale route, ordered human requests, insertion mode, AI/multiplayer",
+    "CS_SYNTAX_PASS"
+  ],
+  "database": "Local Gathering Storm DebugGameplay.sqlite; not distributed",
+  "files": {
+    "Data.sql": "d4047996d37c911f85c86839280b30c446c921811a5db3939e2c83dc9cc635fe",
+    "Repair.sql": "29f3d6fd4aa6e22f774afa4390a40e18db2f3e1470e00beecca2bcd10b3c8083",
+    "RepairText.xml": "9a18b8963110b03809b6b4eb5fbf9125626cc292490c4f7387c86010cfcf8736",
+    "RepairIcons.sql": "d46c055296d6b5f92e342ef90de4c8f7ebfeaed791d9b6b5a31a9652ee60b735",
+    "CanalSpan_Engineering.lua": "ea3bdc61b0ef4340fdf194a16a2126bfb26a3f7d201e8231ca6158783ec5345f",
+    "Text.xml": "5661da5941ba31513c21e198fbcb9fad0a2f78fadfa4a9c5ab9cac1c7ce7a7e5",
+    "Icons.sql": "c136fc6c43de92d092ad0166c5855a03a50c1b4416695f4604e36ac239d85412",
+    "CanalSpan_Common.lua": "8ec216a05c01eb96f41d4ef8b6c339b3796ea383a8e7a6bc11e3d1fa10ef5b2f",
+    "ToolTipLoader_CanalSpanUI.lua": "d8fc8e595c1f89cb6a22214dd6e7676fdd648b4a858d5199cb0c2bdb9ee1312d",
+    "CanalSpan_ProductionList.lua": "cbb53974ab8ded7c683235bce9e4ba357fe97f50ab46dd9d543d8212ea5e51a3",
+    "CanalSpan_Gameplay.lua": "a236e4e92b3966cb087a4de009fbac2ef030d59127904d48b1e32dad92b9340b",
+    "WorldInput_CanalSpan.lua": "b2fc4f90203899ac3f63af9adbde50816a1ca71adf68d9df38d06ce180bc8f74",
+    "ProductionPanel_CanalSpan.lua": "ab3fd20096c22a3bb9f3815ac643340a23e14b0bbdd795ff4606f34cd04d4836",
+    "CanalSpan_PlacementPicker.lua": "43755907577a0c2307352f752af135332ad7d2e7a5ae411ba0bbe54206443a1b",
+    "CanalSpan_PlacementPicker.xml": "dad3afc3afabe32f8fde7fbb06a88bdfc18922eb3121a702d273a9d4ecaf2087",
+    "CanalSpan.dep": "3ac31fe312ccdf1df3fc390ee401601cdc608638d20037396e0a9895c69f6242",
+    "ArtDefs/Districts.artdef": "9b9e59d0c9cd01b12cc3ed1474145749a052e899780d0b65387dcc19cb935ed7",
+    "LICENSE.txt": "cbfe2692a4761d93366f7429f834d70fdc5f6d52dfbf1fa314319e70b5346d0a"
+  },
+  "skipped": [],
+  "data": {
+    "construction_types": 12,
+    "human_entry_types": 1,
+    "native_new_start_gate_types": 13,
+    "internal_model_types": 1,
+    "base_cost": 81,
+    "native_canal_and_wonders_unchanged": true,
+    "new_foreign_key_errors": 0,
+    "repair_projects": 108
+  },
+  "manifest_version": "11",
+  "scope": "Offline logic/database validation; not rendering, pathfinding or multiplayer proof.",
+  "provenance": "2026-12-09 full verification from the standalone repository; BridgeSpan v53 integration enabled."
+}

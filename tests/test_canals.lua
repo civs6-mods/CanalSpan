@@ -1,0 +1,231 @@
+-- Real gameplay code with engine failures injected at each conversion stage.
+local source='src/CanalSpan/'
+local native={Index=1,DistrictType='DISTRICT_CANAL'}
+local districts={DISTRICT_CANAL=native,[1]=native}
+for n=2,3 do for d=0,5 do
+ local row={Index=n*10+d,DistrictType='DISTRICT_CS_CANAL_'..n..'_D'..d}
+ districts[row.Index]=row;districts[row.DistrictType]=row
+end end
+districts.DISTRICT_CS_WORKSITE_SEGMENT={Index=90,DistrictType="DISTRICT_CS_WORKSITE_SEGMENT"};districts[90]=districts.DISTRICT_CS_WORKSITE_SEGMENT
+GameInfo={Districts=districts,Terrains={[0]={TerrainType='TERRAIN_GRASS'},[1]={TerrainType='TERRAIN_INVALID'}},
+ District_ValidTerrains=function()local done=false;return function()if not done then done=true;return{DistrictType='DISTRICT_CANAL',TerrainType='TERRAIN_GRASS'}end end end}
+local props,grid,events,fail,created,destroyed,multi,notifications
+local function clone(t)if type(t)~='table'then return t end;local c={};for k,v in pairs(t)do c[k]=clone(v)end;return c end
+local city={GetOwner=function()return 0 end,GetID=function()return 7 end,GetX=function()return 0 end,GetY=function()return 0 end,
+ GetProperty=function(_,k)return clone(props[k])end,SetProperty=function(_,k,v)props[k]=clone(v)end}
+local delta={{1,0},{0,1},{-1,1},{-1,0},{0,-1},{1,-1}}
+local function at(x,y)
+ local k=x..','..y;if grid[k]then return grid[k]end
+ local p={x=x,y=y,index=(x+20)*50+y+20,owner=0,water=false,hills=false,feature=-1,resource=-1,improvement=-1,district=-1,wonder=-1,terrain=0,complete=false,pillaged=false}
+ for name,field in pairs({GetX='x',GetY='y',GetIndex='index',GetOwner='owner',IsWater='water',IsHills='hills',GetResourceType='resource',GetFeatureType='feature',GetImprovementType='improvement',GetDistrictType='district',GetWonderType='wonder',GetTerrainType='terrain'})do local f=field;p[name]=function(s)return s[f]end end
+ p.IsMountain=function()return false end;p.IsNaturalWonder=p.IsMountain;p.IsCity=function(s)return s.isCity or false end
+ grid[k]=p;return p
+end
+Map={GetPlot=at,GetAdjacentPlot=function(x,y,d)return at(x+delta[d+1][1],y+delta[d+1][2])end,
+ GetPlotDistance=function(x,y,a,b)return math.max(math.abs(x-a),math.abs(y-b),math.abs(x+y-a-b))end,
+ GetPlotByIndex=function(i)for _,p in pairs(grid)do if p.index==i then return p end end end}
+Cities={GetPlotPurchaseCity=function(p)if p.owner==0 then return city end end}
+local function fire(name,...)for _,handler in ipairs(events[name] or {})do handler(...)end end
+local function district(p)if p.district==-1 then return nil end;return {plot=p,GetID=function()return p.identity or p.index end,GetType=function()return p.district end,GetX=function()return p.x end,GetY=function()return p.y end,IsComplete=function()return p.complete end,IsPillaged=function()return p.pillaged end}end
+CityManager={GetDistrictAt=district,DestroyDistrict=function(d)
+ if fail and fail('destroy',d.plot.district,d.plot.index)then error('injected destroy failure')end
+ d.plot.district=-1;d.plot.complete=false;destroyed=destroyed+1
+end}
+local queue={CreateIncompleteDistrict=function(_,kind,index,progress)
+ local p=Map.GetPlotByIndex(index);assert(p.district==-1,'must not overwrite')
+ if fail and fail('before',kind,index)then error('injected create failure')end
+ p.district=kind;p.complete=progress==100;created=created+1
+ fire('DistrictAddedToMap',0,99,7,p.x,p.y,kind)
+ if fail and fail('after',kind,index)then error('injected post-create failure')end
+end}
+city.GetBuildQueue=function()return queue end
+city.GetDistricts=function()return {Members=function()local key;return function()repeat key=next(grid,key);if not key then return end until grid[key].district~=-1;return key,district(grid[key])end end}end
+GameInfo.Buildings={};GameInfo.Projects={}
+Game={GetProperty=function(k)return clone(props['game:'..k])end,SetProperty=function(k,v)props['game:'..k]=clone(v)end}
+Players={[0]={IsHuman=function()return true end,IsTurnActive=function()return true end,GetCities=function()return {FindID=function()return city end,Members=function()local done=false;return function()if not done then done=true;return 7,city end end end}end}}
+Players[0].GetDistricts=city.GetDistricts
+GameConfiguration={IsAnyMultiplayer=function()return multi end}
+NotificationTypes={USER_DEFINED_1=1};Locale={Lookup=function(s)return s end}
+NotificationManager={SendNotification=function()notifications=notifications+1 end}
+function include(name)assert(loadfile(source..name..'.lua'))()end
+local function reload()
+ events={};Events=setmetatable({},{__index=function(t,k)local e={Add=function(f)events[k]=events[k]or{};table.insert(events[k],f)end};t[k]=e;return e end})
+ GameEvents=Events
+ assert(loadfile(source..'CanalSpan_Gameplay.lua'))()
+end
+local function fixture(n,d)
+ props={};grid={};fail=nil;created=0;destroyed=0;multi=false;notifications=0;reload()
+ local root=at(0,0);Map.GetAdjacentPlot(0,0,(d+3)%6).water=true
+ local p=root;for j=1,n do p=Map.GetAdjacentPlot(p.x,p.y,d)end;p.water=true
+ return root,assert(CanalSpan.Find(city,root,n,d,false))
+end
+local function start(root,plan)
+ root.district=CanalSpan.Type(plan.Span,plan.Direction).Index;root.complete=false
+ fire('DistrictAddedToMap',0,99,7,root.x,root.y,root.district)
+ assert(CanalSpan.Records(city)[tostring(root.index)])
+ for i=2,#plan.Plots do assert(CanalSpan.OwnWorksite(city,CanalSpan.Records(city)[tostring(root.index)],plan.Plots[i]))end
+ created=0;destroyed=0
+end
+local function finish(root)
+ root.complete=true;fire('DistrictBuildProgressChanged',0,99,7,root.x,root.y,root.district)
+end
+local function completed(plan)
+ for _,i in ipairs(plan.Plots)do local p=Map.GetPlotByIndex(i);assert(p.district==1 and p.complete)end
+ assert(next(CanalSpan.Records(city))==nil)
+ local groups=CanalSpan.EngineeringGroups(city);local found=0;for _,group in pairs(groups)do if not group.Invalid then assert(CanalSpan.EngineeringValid(group,city));assert(group.Span==plan.Span);found=found+1 end end;assert(found==1)
+end
+local cases=0
+for n=2,3 do for d=0,5 do
+ local root,plan=fixture(n,d);local middle=Map.GetPlotByIndex(plan.Plots[2])
+ for _,f in ipairs({'feature','resource','improvement','wonder'})do middle[f]=2;assert(not CanalSpan.Find(city,root,n,d,false),f);middle[f]=-1 end
+ middle.terrain=1;assert(not CanalSpan.Find(city,root,n,d,false));middle.terrain=0
+ middle.hills=true;assert(not CanalSpan.Find(city,root,n,d,false));middle.hills=false
+ middle.owner=1;assert(not CanalSpan.Find(city,root,n,d,false));middle.owner=0
+ middle.district=99;assert(not CanalSpan.Find(city,root,n,d,false));middle.district=-1
+ assert(not CanalSpan.Find(city,root,n+.5,d,false));assert(not CanalSpan.Find(city,root,n,d+.5,false))
+ start(root,plan);assert(CanalSpan.Reserved(city,middle.index));finish(root);completed(plan);cases=cases+1
+end end
+-- A changed plot blocks all work, preserves the investment and retries once cleared.
+for _,field in ipairs({'wonder','resource','feature','improvement','district'})do
+ local root,plan=fixture(3,0);start(root,plan);local middle=Map.GetPlotByIndex(plan.Plots[2]);middle[field]=99
+ finish(root);assert(created==0 and middle[field]==99 and notifications==1)
+ fire('PlayerTurnActivated',0);assert(notifications==1);middle[field]=-1;fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
+end
+-- Every segment can fail before or after creation; no half route is left behind.
+for _,stage in ipairs({'before','after'})do for segment=1,3 do
+ local root,plan=fixture(3,0);start(root,plan);local failed=false
+ fail=function(s,k,i)if not failed and s==stage and k==1 and i==plan.Plots[segment] then failed=true;return true end end
+ finish(root);assert(failed and root.district==CanalSpan.Type(3,0).Index and root.complete)
+ for i=2,3 do assert(Map.GetPlotByIndex(plan.Plots[i]).district==-1 or CanalSpan.OwnWorksite(city,CanalSpan.Records(city)[tostring(root.index)],plan.Plots[i]))end
+ assert(CanalSpan.Records(city)[tostring(root.index)].Blocked)
+ fail=nil;reload();fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
+end end
+-- Persist an unresolved rollback (including a missing anchor) across context reload.
+local root,plan=fixture(3,0);start(root,plan)
+fail=function(s,k,i)return s=='before' and i==root.index end
+finish(root);assert(root.district==-1);assert(CanalSpan.Reserved(city,plan.Plots[2]))
+assert(CanalSpan.Records(city)[tostring(root.index)].Conversion)
+fail=nil;reload();fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
+-- A failed rollback must not overwrite a foreign district or consume another route.
+root,plan=fixture(3,0);start(root,plan)
+fail=function(s,k,i)return (s=='before' and i==plan.Plots[3]) or (s=='destroy' and k==1) end
+finish(root);assert(CanalSpan.Records(city)[tostring(root.index)].Conversion)
+local middle=Map.GetPlotByIndex(plan.Plots[2]);middle.district=99;fail=nil
+reload();fire('PlayerTurnActivated',0);assert(middle.district==99 and root.complete)
+middle.district=-1;fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
+-- Stale plans cannot reserve a different type of worksite at the same anchor.
+root,plan=fixture(2,0);start(root,plan);root.district=CanalSpan.Type(3,0).Index
+assert(not CanalSpan.Reserved(city,plan.Plots[2]));cases=cases+1
+-- Do not convert native single-tile canals, or run single-player scripts in MP.
+root,plan=fixture(2,0);root.district=1;finish(root);assert(created==0 and destroyed==0)
+root,plan=fixture(2,0);start(root,plan);multi=true;finish(root);assert(created==0 and destroyed==0);cases=cases+1
+-- Endpoints retain ownership/completion/pillage rules.
+root,plan=fixture(2,0);local endpoint=Map.GetPlotByIndex(plan.Start)
+endpoint.owner=1;assert(not CanalSpan.Find(city,root,2,0,false))
+endpoint.owner=-1;assert(CanalSpan.Find(city,root,2,0,false))
+endpoint.owner=0;endpoint.water=false;endpoint.district=1;endpoint.complete=true
+assert(CanalSpan.Find(city,root,2,0,false));endpoint.pillaged=true;assert(not CanalSpan.Find(city,root,2,0,false))
+endpoint.pillaged=false;endpoint.complete=false;assert(not CanalSpan.Find(city,root,2,0,false));cases=cases+1
+-- Missing map-edge tiles and wraparound loops must not create repeated segments.
+root,plan=fixture(3,0);local adjacent=Map.GetAdjacentPlot
+Map.GetAdjacentPlot=function(x,y,d)if x==1 and d==0 then return nil end;return adjacent(x,y,d)end
+assert(not CanalSpan.Find(city,root,3,0,false));Map.GetAdjacentPlot=adjacent;cases=cases+1
+Map.GetAdjacentPlot=function(x,y,d)if x==1 and d==0 then return root end;return adjacent(x,y,d)end
+assert(not CanalSpan.Find(city,root,3,0,false));Map.GetAdjacentPlot=adjacent;cases=cases+1
+-- Exhaust the supported endpoint categories for BOTH directed ends, lengths,
+-- directions, and every occupied segment. This proves logic, not rendering.
+local matrix=0
+for n=2,3 do for d=0,5 do for _,a in ipairs({'water','city','canal'})do for _,b in ipairs({'water','city','canal'})do
+ local root,plan=fixture(n,d)
+ for i,kind in ipairs({a,b})do
+  local p=Map.GetPlotByIndex(i==1 and plan.Start or plan.Finish)
+  p.water=kind=='water';p.isCity=kind=='city';p.district=kind=='canal' and 1 or -1;p.complete=true
+ end
+ plan=assert(CanalSpan.Find(city,root,n,d,false),'endpoint matrix')
+ for _,index in ipairs(plan.Plots)do
+  local p=Map.GetPlotByIndex(index)
+  for _,field in ipairs({'feature','resource','improvement','wonder','district'})do
+   p[field]=99;assert(not CanalSpan.Find(city,root,n,d,false),field);p[field]=-1
+  end
+  p.hills=true;assert(not CanalSpan.Find(city,root,n,d,false));p.hills=false
+  p.owner=1;assert(not CanalSpan.Find(city,root,n,d,false));p.owner=0
+  p.isCity=true;assert(not CanalSpan.Find(city,root,n,d,false));p.isCity=false
+ end
+ start(root,plan);finish(root);completed(plan);assert(created==n)
+ matrix=matrix+1;cases=cases+1
+end end end end
+assert(matrix==108)
+local recoveryMatrix=0
+for n=2,3 do for d=0,5 do for _,stage in ipairs({'before','after'})do for segment=1,n do
+ local root,plan=fixture(n,d);start(root,plan);local failed=false
+ fail=function(s,k,i)if not failed and s==stage and k==1 and i==plan.Plots[segment]then failed=true;return true end end
+ finish(root);assert(failed and root.district==CanalSpan.Type(n,d).Index and root.complete)
+ for i=2,n do assert(Map.GetPlotByIndex(plan.Plots[i]).district==-1 or CanalSpan.OwnWorksite(city,CanalSpan.Records(city)[tostring(root.index)],plan.Plots[i]))end
+ fail=nil;reload();fire('PlayerTurnActivated',0);completed(plan)
+ recoveryMatrix=recoveryMatrix+1;cases=cases+1
+end end end end
+assert(recoveryMatrix==60)
+-- Physical worksite models survive incomplete API operations and context reload.
+for _,stage in ipairs({'before','after'})do for segment=2,3 do
+ local root,plan=fixture(3,0);local injected=false
+ fail=function(s,k,i)if not injected and s==stage and k==90 and i==plan.Plots[segment]then injected=true;return true end end
+ root.district=CanalSpan.Type(3,0).Index;fire('DistrictAddedToMap',0,99,7,root.x,root.y,root.district)
+ assert(injected and CanalSpan.Records(city)[tostring(root.index)])
+ fail=nil;reload();fire('LoadGameViewStateDone')
+ local saved=CanalSpan.Records(city)[tostring(root.index)]
+ for i=2,3 do assert(CanalSpan.OwnWorksite(city,saved,plan.Plots[i]))end
+ finish(root);completed(plan);cases=cases+1
+end end
+-- Old in-progress saves have no helper records: fill them without restarting production.
+root,plan=fixture(3,0);root.district=CanalSpan.Type(3,0).Index;props[CanalSpan.Key]={[tostring(root.index)]=clone(plan)}
+reload();fire('LoadGameViewStateDone');local saved=CanalSpan.Records(city)[tostring(root.index)]
+for i=2,3 do assert(CanalSpan.OwnWorksite(city,saved,plan.Plots[i]))end
+assert(not root.complete);cases=cases+1
+-- Root removal cleans up only this route's exact recorded helper identities.
+root,plan=fixture(3,0);start(root,plan);local second=Map.GetPlotByIndex(plan.Plots[2]);second.identity=second.index+10000;root.district=-1
+fire('PlayerTurnActivated',0);assert(second.district==90);assert(Map.GetPlotByIndex(plan.Plots[3]).district==-1)
+assert(next(CanalSpan.Records(city))==nil);cases=cases+1
+-- Nonexistent player wrappers in actual GameCore can be truthy but have no cities.
+Players[63]={GetCities=function()return nil end};fire('LoadGameViewStateDone');Players[63]=nil;cases=cases+1
+-- AI cannot plan or start a new extension; known engineering records remain
+-- usable after control changes to AI (capture/recovery must not be gated).
+local human=Players[0].IsHuman
+for n=2,3 do
+ root,plan=fixture(n,0);Players[0].IsHuman=function()return false end
+ assert(not CanalSpan.CanPlan(city) and not CanalSpan.Find(city,root,n,0,false))
+ assert(not CanalSpan.Visit(city,function()error('AI must not enumerate routes')end))
+ root.district=CanalSpan.Type(n,0).Index;fire('DistrictAddedToMap',0,99,7,root.x,root.y,root.district)
+ assert(root.district==-1 and next(CanalSpan.Records(city))==nil and created==0)
+ Players[0].IsHuman=human;cases=cases+1
+ root,plan=fixture(n,0);start(root,plan);Players[0].IsHuman=function()return false end
+ reload();fire('LoadGameViewStateDone');finish(root);completed(plan)
+ Players[0].IsHuman=human;cases=cases+1
+end
+-- Real custom operation handler: valid human start, rejection without side
+-- effects for AI/inactive players/bad requests, duplicate and partial failure.
+root,plan=fixture(3,0)
+local request={City=7,Anchor=root.index,Span=3,Direction=0}
+Players[0].IsHuman=function()return false end
+fire('CanalSpan_StartRoute',0,request);assert(root.district==-1 and created==0)
+Players[0].IsHuman=human;Players[0].IsTurnActive=function()return false end
+fire('CanalSpan_StartRoute',0,request);assert(root.district==-1 and created==0)
+Players[0].IsTurnActive=function()return true end
+for _,bad in ipairs({{}, {City=7,Anchor=root.index,Span=4,Direction=0},{City=7,Anchor=root.index,Span=3,Direction=6}})do
+ fire('CanalSpan_StartRoute',0,bad);assert(created==0)
+end
+fire('CanalSpan_StartRoute',0,request);assert(created==3 and not root.complete)
+fire('CanalSpan_StartRoute',0,request);assert(created==3)
+finish(root);completed(plan);cases=cases+1
+root,plan=fixture(2,0);fail=function(s,k)return s=='before' and k==20 end
+fire('CanalSpan_StartRoute',0,{City=7,Anchor=root.index,Span=2,Direction=0})
+assert(root.district==-1 and next(CanalSpan.Records(city))==nil);cases=cases+1
+-- Pre-placement capped types quote ungrown prices/turns: preview from native.
+local quoted=7
+local previewCity={GetBuildQueue=function()return {
+ GetDistrictCost=function(_,kind)assert(kind==CanalSpan.Native().Index);return 810 end,
+ GetTurnsLeft=function(_,kind)assert(kind==CanalSpan.Native().DistrictType);return quoted end}end}
+assert(CanalSpan.PreviewCost(previewCity,3)==2430 and CanalSpan.PreviewTurns(previewCity,3)==21)
+quoted=-1;assert(CanalSpan.PreviewTurns(previewCity,3)==-1)
+quoted=0;assert(CanalSpan.PreviewTurns(previewCity,3)==-1);cases=cases+1
+print('CS_MATRIX_PASS',matrix,'endpoint combinations',recoveryMatrix,'conversion failure points')
+print('CS_TESTS_PASS',cases,'geometry, obstruction, rollback, reload, native and multiplayer cases')

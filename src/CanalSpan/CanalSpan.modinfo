@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Mod id="364e2c42-a116-431a-8bdd-878925a22871" version="11">
+  <Properties>
+    <Name>运河扩展 / Canal Extensions</Name>
+    <Description>新增仅人类玩家可建造的两格、三格长运河。保留原版单格运河。单人测试版。</Description>
+    <Authors>xuanda0201</Authors>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>0</SupportsMultiplayer>
+    <SupportsHotSeat>0</SupportsHotSeat>
+  </Properties>
+  <ActionCriteria>
+    <Criteria id="GS">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+    </Criteria>
+  </ActionCriteria>
+  <InGameActions>
+    <UpdateDatabase id="CS_Data" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>Data.sql</File>
+      <File>Repair.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="CS_Text" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>Text.xml</File>
+      <File>RepairText.xml</File>
+    </UpdateText>
+    <UpdateIcons id="CS_Icons" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>Icons.sql</File>
+      <File>RepairIcons.sql</File>
+    </UpdateIcons>
+    <UpdateArt id="CS_Art" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>CanalSpan.dep</File>
+    </UpdateArt>
+    <AddGameplayScripts id="CS_Gameplay" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>CanalSpan_Gameplay.lua</File>
+    </AddGameplayScripts>
+    <ImportFiles id="CS_Lua" criteria="GS">
+      <Properties>
+        <LoadOrder>2000100</LoadOrder>
+      </Properties>
+      <File>CanalSpan_Common.lua</File>
+      <File>CanalSpan_Engineering.lua</File>
+      <File>ToolTipLoader_CanalSpanUI.lua</File>
+      <File>CanalSpan_ProductionList.lua</File>
+      <File>WorldInput_CanalSpan.lua</File>
+      <File>ProductionPanel_CanalSpan.lua</File>
+      <File>CanalSpan_PlacementPicker.lua</File>
+    </ImportFiles>
+    <AddUserInterfaces id="CS_PlacementPicker" criteria="GS">
+      <Properties><Context>InGame</Context><LoadOrder>2000100</LoadOrder></Properties>
+      <File>CanalSpan_PlacementPicker.xml</File>
+    </AddUserInterfaces>
+  </InGameActions>
+  <Files>
+    <File>Data.sql</File>
+    <File>Repair.sql</File>
+    <File>RepairText.xml</File>
+    <File>RepairIcons.sql</File>
+    <File>CanalSpan_Engineering.lua</File>
+    <File>Text.xml</File>
+    <File>Icons.sql</File>
+    <File>CanalSpan_Common.lua</File>
+    <File>ToolTipLoader_CanalSpanUI.lua</File>
+    <File>CanalSpan_ProductionList.lua</File>
+    <File>CanalSpan_Gameplay.lua</File>
+    <File>WorldInput_CanalSpan.lua</File>
+    <File>ProductionPanel_CanalSpan.lua</File>
+    <File>CanalSpan_PlacementPicker.lua</File>
+    <File>CanalSpan_PlacementPicker.xml</File>
+    <File>CanalSpan.dep</File>
+    <File>ArtDefs/Districts.artdef</File>
+    <File>LICENSE.txt</File>
+  </Files>
+</Mod>

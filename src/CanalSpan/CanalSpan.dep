@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<AssetObjects..GameDependencyData>
+  <ID>
+    <name text="CanalSpan" />
+    <id text="062e6655-80a0-4bdf-a38a-d18f92c8a70e" />
+  </ID>
+  <RequiredGameArtIDs>
+    <Element>
+      <name text="Expansion2" />
+      <id text="b1b63999-6b16-4dd2-a5b6-eb19794aa8ca" />
+    </Element>
+  </RequiredGameArtIDs>
+  <SystemDependencies>
+    <Element>
+      <ConsumerName text="WorldView_Translate" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="StrategicView_Translate" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="StrategicView_Sprite" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+    <Element>
+      <ConsumerName text="Landmarks" />
+      <ArtDefDependencyPaths>
+        <Element text="Districts.artdef" />
+      </ArtDefDependencyPaths>
+      <LibraryDependencies />
+      <LoadsLibraries>false</LoadsLibraries>
+    </Element>
+  </SystemDependencies>
+  <ArtDefDependencies>
+    <Element>
+      <ArtDefPath text="Districts.artdef" />
+      <ArtDefDependencyPaths />
+    </Element>
+  </ArtDefDependencies>
+  <LibraryDependencies />
+</AssetObjects..GameDependencyData>

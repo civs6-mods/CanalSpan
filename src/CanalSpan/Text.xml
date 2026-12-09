@@ -1,0 +1,129 @@
+<?xml version='1.0' encoding='utf-8'?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CS_LONG_CANAL_NAME" Language="zh_Hans_CN"><Text>长运河</Text></Row>
+    <Row Tag="LOC_CS_LONG_CANAL_NAME" Language="en_US"><Text>Long Canal</Text></Row>
+    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="zh_Hans_CN"><Text>仅人类玩家可新建。选择两格或三格的直线路线，作为一条工程建造、受损和修复。造价按格数计算，界面显示预估生产力，最终以生产队列为准。原版单格运河保持独立。</Text></Row>
+    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="en_US"><Text>New construction is available to human players only. Choose a straight two- or three-tile route, built, pillaged and repaired as one project. Cost scales with length; the picker estimates production; the actual production queue is authoritative. The standard one-tile Canal remains separate.</Text></Row>
+    <Row Tag="LOC_CS_NO_ROUTE" Language="zh_Hans_CN"><Text>本城暂无合法的两格或三格运河路线。</Text></Row>
+    <Row Tag="LOC_CS_NO_ROUTE" Language="en_US"><Text>This city has no valid two- or three-tile canal route.</Text></Row>
+    <Row Tag="LOC_CS_WORKSITE_NAME" Language="zh_Hans_CN"><Text>运河施工段</Text></Row>
+    <Row Tag="LOC_CS_WORKSITE_NAME" Language="en_US"><Text>Canal worksite segment</Text></Row>
+    <Row Tag="LOC_CS_RECOVERY_TITLE" Language="zh_Hans_CN"><Text>运河完工转换等待重试</Text></Row>
+    <Row Tag="LOC_CS_RECOVERY_TITLE" Language="en_US"><Text>Canal completion needs another attempt</Text></Row>
+    <Row Tag="LOC_CS_RECOVERY_BODY" Language="zh_Hans_CN"><Text>未能创建完整水道，正在恢复已付费工地。路线与生产记录已保留，下一回合自动重试。</Text></Row>
+    <Row Tag="LOC_CS_RECOVERY_BODY" Language="en_US"><Text>The waterway could not be completed. The paid worksite is being restored. Its route and production record are retained for an automatic retry next turn.</Text></Row>
+    <Row Tag="LOC_CS_BUILD" Language="zh_Hans_CN"><Text>修建运河</Text></Row>
+    <Row Tag="LOC_CS_BUILD" Language="en_US"><Text>Build Canal</Text></Row>
+    <Row Tag="LOC_CS_BACK" Language="zh_Hans_CN"><Text>返回选址</Text></Row>
+    <Row Tag="LOC_CS_BACK" Language="en_US"><Text>Back to map</Text></Row>
+    <Row Tag="LOC_CS_KEYS" Language="zh_Hans_CN"><Text>Esc / 右键返回；↑↓选择路线</Text></Row>
+    <Row Tag="LOC_CS_KEYS" Language="en_US"><Text>Esc / right-click: back; arrows: select</Text></Row>
+    <Row Tag="LOC_CS_SELECT_HELP" Language="zh_Hans_CN"><Text>选择一条路线后开工。</Text></Row>
+    <Row Tag="LOC_CS_SELECT_HELP" Language="en_US"><Text>Select a route before building.</Text></Row>
+    <Row Tag="LOC_CS_SELECTED" Language="zh_Hans_CN"><Text>已选定路线。</Text></Row>
+    <Row Tag="LOC_CS_SELECTED" Language="en_US"><Text>Route selected.</Text></Row>
+    <Row Tag="LOC_CS_AXIS_NE_SW" Language="zh_Hans_CN"><Text>东北—西南向</Text></Row>
+    <Row Tag="LOC_CS_AXIS_NE_SW" Language="en_US"><Text>NE–SW</Text></Row>
+    <Row Tag="LOC_CS_AXIS_E_W" Language="zh_Hans_CN"><Text>东西向</Text></Row>
+    <Row Tag="LOC_CS_AXIS_E_W" Language="en_US"><Text>East–West</Text></Row>
+    <Row Tag="LOC_CS_AXIS_NW_SE" Language="zh_Hans_CN"><Text>西北—东南向</Text></Row>
+    <Row Tag="LOC_CS_AXIS_NW_SE" Language="en_US"><Text>NW–SE</Text></Row>
+    <Row Tag="LOC_CS_ROUTE_AXIS" Language="zh_Hans_CN"><Text>{1_Name} · {2_Num} 格</Text></Row>
+    <Row Tag="LOC_CS_ROUTE_AXIS" Language="en_US"><Text>{1_Name} · {2_Num} tiles</Text></Row>
+    <Row Tag="LOC_CS_NATIVE_ROUTE" Language="zh_Hans_CN"><Text>原版运河 · 1 格</Text></Row>
+    <Row Tag="LOC_CS_NATIVE_ROUTE" Language="en_US"><Text>Standard Canal · 1 tile</Text></Row>
+    <Row Tag="LOC_CS_NATIVE_CONNECTION" Language="zh_Hans_CN"><Text>连接方向由原版运河规则决定。</Text></Row>
+    <Row Tag="LOC_CS_NATIVE_CONNECTION" Language="en_US"><Text>Connections follow standard Canal rules.</Text></Row>
+    <Row Tag="LOC_CS_OPTION_COST" Language="zh_Hans_CN"><Text>约 {1_Num} [ICON_Production] 生产力</Text></Row>
+    <Row Tag="LOC_CS_OPTION_COST" Language="en_US"><Text>Approx. {1_Num} [ICON_Production] Production</Text></Row>
+    <Row Tag="LOC_CS_TOTAL_COST" Language="zh_Hans_CN"><Text>{1_Num} 格 · 预估 {2_Num} [ICON_Production] 生产力</Text></Row>
+    <Row Tag="LOC_CS_TOTAL_COST" Language="en_US"><Text>{1_Num} tiles · approx. {2_Num} [ICON_Production] total</Text></Row>
+    <Row Tag="LOC_CS_TURNS" Language="zh_Hans_CN"><Text>预计 {1_Num} 回合</Text></Row>
+    <Row Tag="LOC_CS_TURNS" Language="en_US"><Text>Estimated: {1_Num} turns</Text></Row>
+    <Row Tag="LOC_CS_TURNS_UNKNOWN" Language="zh_Hans_CN"><Text>回合数暂不可估算</Text></Row>
+    <Row Tag="LOC_CS_TURNS_UNKNOWN" Language="en_US"><Text>Turn estimate unavailable</Text></Row>
+    <Row Tag="LOC_CS_SELECTION_CHANGED" Language="zh_Hans_CN"><Text>所选城市已变化，请返回重新选址。</Text></Row>
+    <Row Tag="LOC_CS_SELECTION_CHANGED" Language="en_US"><Text>The selected city changed. Choose a location again.</Text></Row>
+    <Row Tag="LOC_CS_ROUTE_CHANGED" Language="zh_Hans_CN"><Text>路线条件已变化，请返回重新选址。</Text></Row>
+    <Row Tag="LOC_CS_ROUTE_CHANGED" Language="en_US"><Text>The route is no longer available. Choose a location again.</Text></Row>
+    <Row Tag="LOC_CS_EXISTING_CANAL" Language="zh_Hans_CN"><Text>已有运河</Text></Row>
+    <Row Tag="LOC_CS_EXISTING_CANAL" Language="en_US"><Text>Existing Canal</Text></Row>
+    <Row Tag="LOC_CS_WATER_NE" Language="zh_Hans_CN"><Text>东北水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_NE" Language="en_US"><Text>NE water</Text></Row>
+    <Row Tag="LOC_CS_WATER_E" Language="zh_Hans_CN"><Text>东侧水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_E" Language="en_US"><Text>East water</Text></Row>
+    <Row Tag="LOC_CS_WATER_SE" Language="zh_Hans_CN"><Text>东南水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_SE" Language="en_US"><Text>SE water</Text></Row>
+    <Row Tag="LOC_CS_WATER_SW" Language="zh_Hans_CN"><Text>西南水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_SW" Language="en_US"><Text>SW water</Text></Row>
+    <Row Tag="LOC_CS_WATER_W" Language="zh_Hans_CN"><Text>西侧水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_W" Language="en_US"><Text>West water</Text></Row>
+    <Row Tag="LOC_CS_WATER_NW" Language="zh_Hans_CN"><Text>西北水域</Text></Row>
+    <Row Tag="LOC_CS_WATER_NW" Language="en_US"><Text>NW water</Text></Row>
+    <Row Tag="LOC_CS_BLOCKED_TITLE" Language="zh_Hans_CN"><Text>运河施工路线已被占用</Text></Row>
+    <Row Tag="LOC_CS_BLOCKED_BODY" Language="zh_Hans_CN"><Text>施工期间地块条件发生变化，整段运河尚未开通，原有资源和设施已保留。请清空所选路线、恢复地块归属；条件恢复后会在下一回合重新检查。</Text></Row>
+    <Row Tag="LOC_CS_BLOCKED_TITLE" Language="en_US"><Text>Canal route is obstructed</Text></Row>
+    <Row Tag="LOC_CS_BLOCKED_BODY" Language="en_US"><Text>The route changed during construction. Existing resources and improvements were preserved and the canal has not opened. Clear the selected route and restore its ownership; it will be checked again next turn.</Text></Row>
+    <Row Tag="LOC_CS_CANAL_2_NAME" Language="zh_Hans_CN">
+      <Text>长运河（2 格施工）</Text>
+    </Row>
+    <Row Tag="LOC_CS_CANAL_2_NAME" Language="en_US">
+      <Text>Long Canal (2-tile construction)</Text>
+    </Row>
+    <Row Tag="LOC_CS_CANAL_3_NAME" Language="zh_Hans_CN">
+      <Text>长运河（3 格施工）</Text>
+    </Row>
+    <Row Tag="LOC_CS_CANAL_3_NAME" Language="en_US">
+      <Text>Long Canal (3-tile construction)</Text>
+    </Row>
+    <Row Tag="LOC_CS_DISTRICT_DESCRIPTION" Language="zh_Hans_CN">
+      <Text>将整段陆地开凿为普通运河，造价按跨度计算。</Text>
+    </Row>
+    <Row Tag="LOC_CS_DISTRICT_DESCRIPTION" Language="en_US">
+      <Text>Excavates the selected route into ordinary Canal districts. Production scales with length.</Text>
+    </Row>
+    <Row Tag="LOC_CS_PANEL_HELP" Language="zh_Hans_CN">
+      <Text>支持 1～3 格直线运河。点击高亮陆地预览整段。扩展段须为本城三环内无资源、地貌或改良的平地；两端连接水域、己方城市或已完工运河。</Text>
+    </Row>
+    <Row Tag="LOC_CS_PANEL_HELP" Language="en_US">
+      <Text>Supports straight canals of 1–3 tiles. Click highlighted land to preview the route. Extensions require clear, resource-free flat land owned by this city within three tiles; connect water, friendly cities or completed canals.</Text>
+    </Row>
+    <Row Tag="LOC_CS_CONFIRM_TITLE" Language="zh_Hans_CN">
+      <Text>修建 {1_Num} 格运河</Text>
+    </Row>
+    <Row Tag="LOC_CS_CONFIRM_TITLE" Language="en_US">
+      <Text>Build a {1_Num}-tile Canal</Text>
+    </Row>
+    <Row Tag="LOC_CS_CONFIRM_BODY" Language="zh_Hans_CN">
+      <Text>整段造价：{1_Num} [ICON_Production] 生产力。[NEWLINE]连接 A（{2_Num}, {3_Num}）与 B（{4_Num}, {5_Num}）。高亮地块为整条水道。[NEWLINE]完工后每格均为普通运河，没有奇观奖励。</Text>
+    </Row>
+    <Row Tag="LOC_CS_CONFIRM_BODY" Language="en_US">
+      <Text>Total cost: {1_Num} [ICON_Production] Production.[NEWLINE]Connects A ({2_Num}, {3_Num}) to B ({4_Num}, {5_Num}). Highlighted tiles form the route.[NEWLINE]Each completed tile is an ordinary Canal, without wonder bonuses.</Text>
+    </Row>
+    <Row Tag="LOC_CS_PICK_ROUTE" Language="zh_Hans_CN">
+      <Text>选择运河路线</Text>
+    </Row>
+    <Row Tag="LOC_CS_PICK_ROUTE" Language="en_US">
+      <Text>Choose a Canal route</Text>
+    </Row>
+    <Row Tag="LOC_CS_PICK_HELP" Language="zh_Hans_CN">
+      <Text>选择方案后预览完整水道，确认后才开工。</Text>
+    </Row>
+    <Row Tag="LOC_CS_PICK_HELP" Language="en_US">
+      <Text>Choose an option to preview its full route before confirming construction.</Text>
+    </Row>
+    <Row Tag="LOC_CS_ROUTE" Language="zh_Hans_CN">
+      <Text>方案 {1_Num} · {2_Num} 格</Text>
+    </Row>
+    <Row Tag="LOC_CS_ROUTE" Language="en_US">
+      <Text>Option {1_Num} · {2_Num} tiles</Text>
+    </Row>
+    <Row Tag="LOC_CS_RESUME_HELP" Language="zh_Hans_CN">
+      <Text>继续完成已选运河路线。施工期间请保留其余预览地块。</Text>
+    </Row>
+    <Row Tag="LOC_CS_RESUME_HELP" Language="en_US">
+      <Text>Resume the selected Canal route. Keep the other previewed tiles clear during construction.</Text>
+    </Row>
+  </LocalizedText>
+</GameData>

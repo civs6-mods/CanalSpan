@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context Name="CanalSpan_PlacementPicker">
+  <WorldAnchor ID="EndA" Hidden="1"><Grid Anchor="C,C" Size="42,42" Style="TutorialCalloutGrid" ConsumeMouse="0"><Label Anchor="C,C" Style="FontNormal22" String="A"/></Grid></WorldAnchor>
+  <WorldAnchor ID="EndB" Hidden="1"><Grid Anchor="C,C" Size="42,42" Style="TutorialCalloutGrid" ConsumeMouse="0"><Label Anchor="C,C" Style="FontNormal22" String="B"/></Grid></WorldAnchor>
+  <Container ID="PickerRoot" Size="parent,parent" Hidden="1">
+    <Box Size="parent,parent" Color="0,0,0,0" ConsumeMouse="1"/>
+    <Grid ID="Panel" Anchor="R,C" Offset="26,0" Size="390,530" Style="WindowFrameTitle" ConsumeMouse="1">
+      <Label Anchor="C,T" Offset="0,12" Style="WindowHeader" String="LOC_CS_PICK_ROUTE"/>
+      <Button ID="Close" Anchor="R,T" Offset="0,0" Style="CloseButtonSmall" ToolTip="LOC_HUD_CLOSE"/>
+      <Label ID="Hint" Anchor="L,T" Offset="24,53" Style="BodyTextDark18" WrapWidth="342"/>
+      <ScrollPanel ID="OptionsScroll" Anchor="C,T" Offset="0,87" Size="350,204" Vertical="1"><Stack ID="Options" Anchor="C,T" StackGrowth="Bottom" StackPadding="8"/></ScrollPanel>
+      <Label ID="Connection" Anchor="L,T" Offset="24,306" Style="BodyTextDark18" WrapWidth="342"/>
+      <Label ID="Cost" Anchor="L,T" Offset="24,354" Style="BodyTextDark18" WrapWidth="342"/>
+      <Label ID="Turns" Anchor="L,T" Offset="24,382" Style="BodyTextDark18" WrapWidth="342"/>
+      <Label ID="Feedback" Anchor="L,T" Offset="24,412" Style="BodyTextDark18" WrapWidth="342"/>
+      <GridButton ID="Build" Anchor="L,B" Offset="24,49" Size="166,41" Style="MainButton" String="LOC_CS_BUILD"/>
+      <GridButton ID="Back" Anchor="R,B" Offset="24,49" Size="166,41" Style="MainButton" String="LOC_CS_BACK"/>
+      <Label Anchor="C,B" Offset="0,17" Style="BodyTextDark18" String="LOC_CS_KEYS"/>
+    </Grid>
+  </Container>
+  <Instance Name="CanalOption"><GridButton ID="Button" Size="334,60" Style="MainButton"/></Instance>
+</Context>
