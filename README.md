@@ -1,47 +1,73 @@
-# Canal Extensions for Civilization VI
+# Canal Extensions · CanalSpan
 
-**English** · [简体中文](README.zh-CN.md) · [Download 0.5.1 preview](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](README.zh-CN.md) · [Download 0.5.1 preview](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
-Build a straight two- or three-tile canal as one construction project. Requires **Gathering Storm**. Version **0.5.1 is a single-player preview**, not a Steam Workshop release.
+**Connect waterways across two or three land tiles in Civilization VI.** Choose a straight route, build it through city production, and manage the completed canal as one construction and repair project.
 
-The original one-tile Canal remains available. Human players get a separate **Long Canal** entry; AI players continue building ordinary canals. This is a pure Lua/SQL/UI mod with references to existing game art: no DLL changes or external runtime.
+- Build **two- or three-tile Long Canals** from a separate production entry.
+- Keep the original **one-tile Canal** available to both humans and AI.
+- See a construction model on every tile. Pillaging any completed segment damages the whole route; one repair project restores it.
 
-## Install and play
+**0.5.1 · Single-player preview · Gathering Storm required.** Pure Lua/SQL/UI mod, with no DLL changes or external runtime. In-game text supports English and Simplified Chinese. Not yet on Steam Workshop.
 
-1. Exit Civilization VI and download `CanalSpan-0.5.1-preview.zip` from [Releases](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview).
-2. Extract its `CanalSpan` folder into your Civilization VI `Mods` directory, enable the mod in Additional Content, and start a new single-player game.
-3. Unlock the Canal, choose **Long Canal** in city production, select a highlighted starting tile and confirm a route. Choose the original **Canal** entry for one tile.
+> Enjoy planning longer waterways? A **⭐ Star** is a simple way to support this open-source project. Thank you!
 
-Do not install a second copy alongside a monorepo or earlier local installation with the same mod ID. Adding this mod to an existing campaign is not the supported installation path.
+## See it in game
 
-## Construction and maintenance
+A completed three-tile route between two cities, still intact after saving and reloading. This is an in-game QA map with a colored lens, not a rendered concept image.
 
-- Two- and three-tile routes have one production task. Their base construction costs are **2× and 3×** the ordinary canal's database cost and inherit its growth parameters. The displayed estimate multiplies the current ordinary-canal quote; the actual construction queue is authoritative.
-- Every tile has a construction model. Unfinished routes do not provide canal passage. Pausing, resuming and saving/loading preserve the route.
-- Pillaging any completed segment damages the whole route. Finish one route-specific repair project to restore all its segments.
-- Separate routes in one city keep separate repair identities. Capturing a city preserves those identities.
+![A completed three-tile canal connecting two cities](docs/images/city-endpoints.jpg)
 
-Route tiles must be flat, clear, owned by the **same city**, and within its three-tile radius. Remove features and improvements first; resources, other districts and wonders block placement. Endpoints may be water, friendly cities, or completed and healthy ordinary canals. Turns, branches, cross-city construction, hills and routes longer than three tiles are not supported.
+[More screenshots and test coverage](docs/testing.md)
 
-The preview repair cost is **ceil(ordinary canal base Cost × tiles × 40%)**, then subject to game speed rules. It is not 40% of the current era's full construction quote. Each physical city has 36 non-reused repair identities; unusually extensive removal/rebuilding can exhaust them.
+## Installation & use
 
-## Compatibility and limits
+1. Download [CanalSpan-0.5.1-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) and exit the game.
+2. Extract its `CanalSpan` folder into `Documents/My Games/Sid Meier's Civilization VI/Mods`. Check that `Mods/CanalSpan/CanalSpan.modinfo` exists.
+3. Enable **Canal Extensions** in Additional Content → Mods and start a new single-player game.
+4. After unlocking the Canal, choose **Long Canal** in city production, select a highlighted tile, then confirm a route. Use the original **Canal** for one tile.
 
-- **Single-player only:** multiplayer and hotseat are disabled.
-- **AI:** can build the original one-tile canal; cannot start new long canals. Existing long canals can still be maintained, but autonomous AI repair scheduling has not been verified.
-- **UI mods:** attaches to the active production and map interfaces without replacing their scripts. HD v2.2, CQUI v3.2 and Concise UI Reloaded v1.8.2 (new layout) were each tested alongside BridgeSpan v53. These are representative combinations, not a guarantee for every mod stack.
-- **Leader/policy bonuses:** earlier unlocks, instant construction and bonuses specifically targeting `DISTRICT_CANAL`, including Yang Guang abilities, need separate compatibility work.
-- **District counts:** completed segments are native Canal districts. Other mods may count all underlying tiles even though construction and repairs are managed as one route. Panama Canal is unchanged.
-- **Art:** the game chooses model connections. Tested main routes render correctly, but a side canal does not gain a three-way junction model. Every possible adjacency/orientation has not been tested.
+When upgrading, replace the previous local copy; do not keep two installations with the same mod ID. Keep CanalSpan enabled in saves containing its routes. Installing and playing do not require Python or Node.js.
 
-The latest fix restores repair eligibility after a city capture pillages the hidden permit building; it does not repair the canal for free. See [validation and screenshots](docs/testing.md) for the tested scenarios and remaining gaps.
+## Where you can build
 
-Older completed routes from 0.3.3 or earlier have no saved route identity and remain independently maintained native canals. In-progress 0.3.x routes and recorded 0.4.x engineering identities retain their migration paths. Back up saves before upgrading a preview.
+Use a straight line of clear flat land owned by the **same city**, within its three-tile radius. Water, friendly cities or completed healthy native canals can serve as endpoints. Resources, features, improvements, other districts and wonders block the construction tiles; clear removable obstacles first.
 
-## Development
+Two- and three-tile routes have one production task with base costs of **2× and 3×** the ordinary canal. The UI estimate scales the current ordinary-canal quote; the actual production queue is authoritative. Turns, branches, cross-city construction, hills and four or more tiles are not supported.
 
-Runtime source is in `src/CanalSpan/`. See [development and packaging](docs/development.md) for portable test commands and the optional Gathering Storm database and BridgeSpan checks.
+## Compatibility
 
-This standalone repository was extracted from the `xuanda0201/civ6-mods` workspace. Its 0.5.1 runtime files are byte-for-byte identical to the locally validated build; repository layout, documentation and developer tooling were adapted for independent use.
+| Environment | Current scope |
+| --- | --- |
+| Gathering Storm, single-player | Construction, repair, save/reload and representative native movement checks passed |
+| HD v2.2 + BridgeSpan v53 | Three-tile construction, pause/resume, completion and whole-route repair tested |
+| CQUI v3.2 + BridgeSpan v53 | Same flow tested; resume respects the host's queue settings |
+| Concise UI Reloaded v1.8.2 + BridgeSpan v53 | New layout tested; a bridge and canal also completed in the same game |
+| AI | Builds original one-tile canals; cannot start long canals |
+| Multiplayer / hotseat | Disabled |
+| Yang Guang and bonuses targeting the native Canal | Compatibility work in progress; not supported by the 0.5.1 release |
 
-New code is licensed under [MIT](LICENSE). ArtDefs reference existing Civilization VI assets; game models and third-party mods are not distributed or relicensed by this repository.
+These are representative combinations, not a guarantee for every mod stack. Natural disasters, autonomous AI repair scheduling and every possible model adjacency remain unverified. Completed segments are native districts, so other mods may count each underlying tile.
+
+<details>
+<summary>Repair costs, old saves and implementation limits</summary>
+
+The preview repair base cost is **ceil(ordinary canal base Cost × tiles × 40%)**, before game-speed adjustments. It is not 40% of the current era's full construction quote. Each city has 36 non-reused repair identities. Older completed routes from 0.3.3 or earlier remain independently maintained canals; recorded 0.4.x engineering identities are preserved.
+
+The game chooses model connections. Tested main routes render correctly, but a side canal does not gain a three-way junction model. See [detailed behavior](docs/behavior.en.md) and [verification scope](docs/testing.md).
+
+</details>
+
+## Development & feedback
+
+`src/CanalSpan/` contains installable source, `tests/` contains offline regressions, and `tools/` contains generation and packaging tools. See [development instructions](docs/development.md).
+
+```sh
+npm ci --ignore-scripts
+python tests/verify.py
+python tools/package.py
+```
+
+Report issues with the game version, active mods, reproduction steps, screenshots and relevant logs. A save from before the problem helps. Contributions to translations, tests and Lua/UI integration are welcome.
+
+Original code is [MIT licensed](LICENSE). Game assets and screenshots remain the property of their respective rights holders. This is an independent player project, not an official Firaxis or 2K release.
