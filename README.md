@@ -45,7 +45,7 @@ Two- and three-tile routes have one production task with base costs of **2× and
 | Concise UI Reloaded v1.8.2 + BridgeSpan v53 | New layout tested; a bridge and canal also completed in the same game |
 | AI | Builds original one-tile canals; cannot start long canals |
 | Multiplayer / hotseat | Disabled |
-| Yang Guang and bonuses targeting the native Canal | Compatibility work in progress; not supported by the 0.5.1 release |
+| Yang Guang and bonuses targeting the native Canal | Long Canal does not automatically inherit these abilities; use the ordinary Canal for their original construction rules |
 
 These are representative combinations, not a guarantee for every mod stack. Natural disasters, autonomous AI repair scheduling and every possible model adjacency remain unverified. Completed segments are native districts, so other mods may count each underlying tile.
 
