@@ -1,6 +1,6 @@
 # CanalSpan · Build Your Own Canals
 
-**English** · [简体中文](README.zh-CN.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [Download 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](README.zh-CN.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [Download 0.6.0](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
 **Connect waterways across two or three land tiles in Civilization VI.** Choose a straight route, build it through city production, and manage the completed canal as one construction and repair project.
 
@@ -24,7 +24,7 @@ A three-tile route using independent canal districts, fully restored by one repa
 
 Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=english) or install the ZIP below. See [0.6.0 validation](docs/testing-0.6.0.md).
 
-1. Download [CanalSpan-0.6.0-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip) and exit the game.
+1. Download [CanalSpan-0.6.0-preview.zip](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip) and exit the game.
 2. Extract its `CanalSpan` folder into `Documents/My Games/Sid Meier's Civilization VI/Mods`. Check that `Mods/CanalSpan/CanalSpan.modinfo` exists.
 3. Enable **运河扩展 / Canal Extensions** in Additional Content → Mods and start a new single-player game.
 4. After unlocking the Canal, choose **Long Canal** in city production, select a highlighted tile, then confirm a route. Use the original **Canal** for one tile.

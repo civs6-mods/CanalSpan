@@ -1,6 +1,6 @@
 # 自由运河 · CanalSpan
 
-[English](README.md) · **简体中文** · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [下载 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip) · [问题反馈](https://github.com/civs6-mods/CanalSpan/issues)
+[English](README.md) · **简体中文** · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [下载 0.6.0](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip) · [问题反馈](https://github.com/civs6-mods/CanalSpan/issues)
 
 **在《文明 VI》中修建跨越两格、三格陆地的运河。** 选好直线路线，交给城市生产，把整条运河作为一个工程建造和修复。
 
@@ -24,7 +24,7 @@
 
 可在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=schinese)订阅，也可按下方步骤手动安装。见 [0.6.0 验证记录](docs/testing-0.6.0.md)。
 
-1. 下载 [CanalSpan-0.6.0-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip)，退出游戏。
+1. 下载 [CanalSpan-0.6.0-preview.zip](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip)，退出游戏。
 2. 将包内 `CanalSpan` 文件夹放到 `Documents/My Games/Sid Meier's Civilization VI/Mods`，确认存在 `Mods/CanalSpan/CanalSpan.modinfo`。
 3. 在「额外内容 → 模组」中启用游戏内名称「运河扩展 / Canal Extensions」，开单人新局。
 4. 解锁运河后，在城市生产里选择「长运河」，点击高亮地块并确认路线。单格仍选择原版「运河」。

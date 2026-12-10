@@ -1,6 +1,6 @@
 # Build Your Own Canals for Civilization VI
 
-**English** · [简体中文](../README.zh-CN.md) · [Download 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](../README.zh-CN.md) · [Download 0.6.0](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
 Build a straight two- or three-tile canal as one construction project. Requires **Gathering Storm**. Version **0.6.0 is a single-player preview**.
 
@@ -10,7 +10,7 @@ The original one-tile Canal remains available. Human players get a separate **Lo
 
 Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=english) or install the ZIP below. See [0.6.0 validation](testing-0.6.0.md).
 
-1. Exit Civilization VI and download `CanalSpan-0.6.0-preview.zip` from [Releases](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview).
+1. Exit Civilization VI and download `CanalSpan-0.6.0-preview.zip` from [GitHub](https://raw.githubusercontent.com/civs6-mods/CanalSpan/292edfe1f159c498f70b74c4a6250ffbf52be4c2/CanalSpan-0.6.0-preview.zip).
 2. Extract its `CanalSpan` folder into your Civilization VI `Mods` directory, enable the mod in Additional Content, and start a new single-player game.
 3. Unlock the Canal, choose **Long Canal** in city production, select a highlighted starting tile and confirm a route. Choose the original **Canal** entry for one tile.
 
