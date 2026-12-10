@@ -1,14 +1,14 @@
-# 运河扩展 · Canal Extensions
+# 自由运河 · Build Your Own Canals
 
-[English](../README.md) · **简体中文** · [上一版 0.5.1 下载](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview)
+[English](../README.md) · **简体中文** · [下载 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview)
 
 **0.6.0 单人测试版**，需要《风云变幻》。新增独立「长运河」入口，由人类玩家修建两格、三格直线水道，作为一条工程建造、受损与修复。原版单格运河保留独立的建造与维护流程。纯 Lua / SQL / 附加 UI 和游戏已有模型引用，无 DLL、无外部运行程序，不修改巴拿马运河。
 
 ## 使用
 
-本分支为 0.6.0，运行 `python tools/package.py` 生成安装包；下方 Release 链接仍是上一版 0.5.1。见 [0.6.0 验证记录](testing-0.6.0.md)。
+可在 [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=schinese)订阅，也可按下方步骤手动安装。见 [0.6.0 验证记录](testing-0.6.0.md)。
 
-1. 退出游戏，将 [Release 安装包](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview) 中的 `CanalSpan` 文件夹放到游戏 `Mods` 目录，启用并开单人新局。
+1. 退出游戏，将 [Release 安装包](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview) 中的 `CanalSpan` 文件夹放到游戏 `Mods` 目录，启用并开单人新局。
 2. 单格仍选「运河」；两格、三格选新增「长运河」，点击高亮地块，选定路线后开工。「长运河」仅在人类玩家解锁运河后显示；没有合法路线时置灰。
 3. 整条路线只有一个生产任务。两格、三格的基础造价分别是当前数据库普通运河的 2、3 倍，并继承造价增长参数。科技和成本读取最终数据库；指定原版运河的政策、领袖加成不保证自动继承。
 4. 施工时每格都有原生运河工地模型，不再覆盖「施工」文字或黑底标记；尚未完工的内部段不提供通航。暂停、续建和存读档保留路线。
@@ -46,7 +46,7 @@
 
 ## 验证与开发
 
-0.5.1 修复了夺城后隐藏许可建筑受损、导致整条运河无法选择修复的问题。实机验证范围和未覆盖场景见 [测试记录](testing.md)，构建与复验见 [开发说明](development.md)。当前为单人测试版，未上传 Steam 创意工坊。
+0.5.1 修复了夺城后隐藏许可建筑受损、导致整条运河无法选择修复的问题。实机验证范围和未覆盖场景见 [测试记录](testing.md)，构建与复验见 [开发说明](development.md)。
 
 此仓库从 `xuanda0201/civ6-mods` 工作区独立拆出。0.5.1 游戏文件保持逐字节一致；调整的是仓库布局、测试路径、打包工具与说明。源码在 `src/CanalSpan/`，自动化检查在 `tests/`。
 

@@ -1,6 +1,6 @@
-# Canal Extensions · CanalSpan
+# CanalSpan · Build Your Own Canals
 
-**English** · [简体中文](README.zh-CN.md) · [Previous 0.5.1 download](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](README.zh-CN.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [Download 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
 **Connect waterways across two or three land tiles in Civilization VI.** Choose a straight route, build it through city production, and manage the completed canal as one construction and repair project.
 
@@ -8,7 +8,7 @@
 - Keep the original **one-tile Canal** available to both humans and AI.
 - See a construction model on every tile. Pillaging any completed segment damages the whole route; one repair project restores it.
 
-**0.6.0 · Single-player preview · Gathering Storm required.** Pure Lua/SQL/UI mod, with no DLL changes or external runtime. In-game text supports English and Simplified Chinese. Not yet on Steam Workshop.
+**0.6.0 · Single-player preview · Gathering Storm required.** Pure Lua/SQL/UI mod, with no DLL changes or external runtime. In-game text supports English and Simplified Chinese.
 
 > Enjoy planning longer waterways? A **⭐ Star** is a simple way to support this open-source project. Thank you!
 
@@ -22,11 +22,11 @@ A three-tile route using independent canal districts, fully restored by one repa
 
 ## Installation & use
 
-This branch contains 0.6.0. Build its installable ZIP with `python tools/package.py`; the release link below still points to the previous 0.5.1 build. See [0.6.0 validation](docs/testing-0.6.0.md).
+Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=english) or install the ZIP below. See [0.6.0 validation](docs/testing-0.6.0.md).
 
-1. Download [CanalSpan-0.5.1-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.5.1-preview/CanalSpan-0.5.1-preview.zip) and exit the game.
+1. Download [CanalSpan-0.6.0-preview.zip](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.0-preview/CanalSpan-0.6.0-preview.zip) and exit the game.
 2. Extract its `CanalSpan` folder into `Documents/My Games/Sid Meier's Civilization VI/Mods`. Check that `Mods/CanalSpan/CanalSpan.modinfo` exists.
-3. Enable **Canal Extensions** in Additional Content → Mods and start a new single-player game.
+3. Enable **运河扩展 / Canal Extensions** in Additional Content → Mods and start a new single-player game.
 4. After unlocking the Canal, choose **Long Canal** in city production, select a highlighted tile, then confirm a route. Use the original **Canal** for one tile.
 
 When upgrading, replace the previous local copy; do not keep two installations with the same mod ID. Keep CanalSpan enabled in saves containing its routes. Installing and playing do not require Python or Node.js.
@@ -56,7 +56,7 @@ The UI combinations above were tested on 0.5.1; they have not been repeated on 0
 
 The preview repair base cost is **ceil(ordinary canal base Cost × tiles × 40%)**, before game-speed adjustments. It is not 40% of the current era's full construction quote. Each city has 36 non-reused repair identities. Older completed routes from 0.3.3 or earlier remain independently maintained canals; recorded 0.4.x engineering identities are preserved.
 
-The game chooses model connections. Tested main routes render correctly, but a side canal does not gain a three-way junction model. See [detailed behavior](docs/behavior.en.md) and [verification scope](docs/testing.md).
+The game chooses model connections. Tested main routes render correctly, but a side canal does not gain a three-way junction model. See [detailed behavior](docs/behavior.en.md) and [0.6.0 verification](docs/testing-0.6.0.md).
 
 </details>
 

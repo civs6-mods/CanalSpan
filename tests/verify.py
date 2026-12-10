@@ -51,7 +51,9 @@ if args.database:
         c.executescript((SOURCE/'Completed.sql').read_text(encoding='utf8'))
         assert c.execute("SELECT * FROM Districts_XP2 WHERE DistrictType='DISTRICT_CANAL'").fetchone() == native_xp2
         assert c.execute('SELECT * FROM DistrictReplaces ORDER BY CivUniqueDistrictType').fetchall() == replacements
-        assert c.execute("SELECT InternalOnly,RequiresPopulation,Maintenance,MaxPerPlayer FROM Districts WHERE DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'").fetchone()==(1,0,0,0)
+        # Completed tiles must remain eligible for real unit pillage. The zero
+        # player cap, rather than InternalOnly, gates direct human/AI starts.
+        assert c.execute("SELECT InternalOnly,RequiresPopulation,Maintenance,MaxPerPlayer FROM Districts WHERE DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'").fetchone()==(0,0,0,0)
         assert c.execute("SELECT Canal FROM Districts_XP2 WHERE DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT'").fetchone()==(1,)
         assert c.execute("SELECT * FROM Districts WHERE DistrictType='DISTRICT_CANAL'").fetchone() == native
         assert c.execute('SELECT * FROM Buildings ORDER BY BuildingType').fetchall() == buildings

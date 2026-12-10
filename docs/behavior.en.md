@@ -1,16 +1,16 @@
-# Canal Extensions for Civilization VI
+# Build Your Own Canals for Civilization VI
 
-**English** · [简体中文](../README.zh-CN.md) · [Previous 0.5.1 download](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
+**English** · [简体中文](../README.zh-CN.md) · [Download 0.6.0](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
-Build a straight two- or three-tile canal as one construction project. Requires **Gathering Storm**. Version **0.6.0 is a single-player preview**, not a Steam Workshop release.
+Build a straight two- or three-tile canal as one construction project. Requires **Gathering Storm**. Version **0.6.0 is a single-player preview**.
 
 The original one-tile Canal remains available. Human players get a separate **Long Canal** entry; AI players continue building ordinary canals. This is a pure Lua/SQL/UI mod with references to existing game art: no DLL changes or external runtime.
 
 ## Install and play
 
-This branch contains 0.6.0. Build its installable ZIP with `python tools/package.py`; the release link below still points to the previous 0.5.1 build. See [0.6.0 validation](testing-0.6.0.md).
+Subscribe on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614&l=english) or install the ZIP below. See [0.6.0 validation](testing-0.6.0.md).
 
-1. Exit Civilization VI and download `CanalSpan-0.5.1-preview.zip` from [Releases](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.5.1-preview).
+1. Exit Civilization VI and download `CanalSpan-0.6.0-preview.zip` from [Releases](https://github.com/civs6-mods/CanalSpan/releases/tag/v0.6.0-preview).
 2. Extract its `CanalSpan` folder into your Civilization VI `Mods` directory, enable the mod in Additional Content, and start a new single-player game.
 3. Unlock the Canal, choose **Long Canal** in city production, select a highlighted starting tile and confirm a route. Choose the original **Canal** entry for one tile.
 
