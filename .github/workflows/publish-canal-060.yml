@@ -1,0 +1,23 @@
+name: Publish verified CanalSpan 0.6.0
+on:
+  push:
+    branches: [codex/publish-canal-060]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Build and verify the tagged package
+        run: |
+          git clone --depth 1 --branch v0.6.0-preview https://github.com/civs6-mods/CanalSpan.git source
+          cd source
+          python3 tools/package.py
+          echo 'a10174c94b04c4f168f2bb8111aeaf8f3cc28fada12965d01ffd1c7007498395  dist/CanalSpan-0.6.0-preview.zip' | sha256sum --check
+      - name: Publish the verified archive
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.6.0-preview --verify-tag --prerelease --title 'CanalSpan 自由运河 · Build Your Own Canals 0.6.0' --notes-file docs/release-notes-0.6.0.md dist/CanalSpan-0.6.0-preview.zip
