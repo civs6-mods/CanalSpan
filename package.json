@@ -1,6 +1,6 @@
 {
   "name": "canalspan-dev",
-  "version": "0.6.0-preview",
+  "version": "0.6.1-preview",
   "private": true,
   "description": "Development-only Lua test runner for the CanalSpan Civilization VI mod",
   "license": "MIT",

@@ -60,11 +60,19 @@ if args.database:
         assert c.execute('SELECT * FROM Buildings_XP2 ORDER BY BuildingType').fetchall() == xp2
         assert set(c.execute('PRAGMA foreign_key_check')) <= before_fk
         base = c.execute("SELECT Cost,PrereqTech,PrereqCivic,CostProgressionModel,CostProgressionParam1 FROM Districts WHERE DistrictType='DISTRICT_CANAL'").fetchone()
+        entry = c.execute("SELECT PrereqTech,PrereqCivic FROM Districts WHERE DistrictType='DISTRICT_CS_LONG_CANAL'").fetchone()
+        assert entry == base[1:3], 'The public Long Canal must use the native unlock'
+        extra_unlocks = c.execute("""
+            SELECT DistrictType FROM Districts
+            WHERE DistrictType GLOB 'DISTRICT_CS_*' AND DistrictType <> 'DISTRICT_CS_LONG_CANAL'
+              AND (PrereqTech IS NOT NULL OR PrereqCivic IS NOT NULL)
+        """).fetchall()
+        assert not extra_unlocks, f'Internal canal types exposed as unlocks: {extra_unlocks}'
         assert c.execute("SELECT COUNT(*) FROM Districts WHERE DistrictType GLOB 'DISTRICT_CS_CANAL_*'").fetchone()[0] == 12
         for n in (2, 3):
             for d in range(6):
                 row = c.execute('SELECT Cost,PrereqTech,PrereqCivic,CostProgressionModel,CostProgressionParam1 FROM Districts WHERE DistrictType=?', (f'DISTRICT_CS_CANAL_{n}_D{d}',)).fetchone()
-                assert row == (base[0]*n, *base[1:])
+                assert row == (base[0]*n, None, None, *base[3:])
         assert c.execute("SELECT InternalOnly,RequiresPopulation,Maintenance FROM Districts WHERE DistrictType='DISTRICT_CS_WORKSITE_SEGMENT'").fetchone()==(1,0,0)
         assert c.execute("SELECT Canal FROM Districts_XP2 WHERE DistrictType='DISTRICT_CS_WORKSITE_SEGMENT'").fetchone()==(0,)
         assert c.execute("SELECT COUNT(*) FROM Districts WHERE (DistrictType GLOB 'DISTRICT_CS_CANAL_*' OR DistrictType='DISTRICT_CS_LONG_CANAL') AND MaxPerPlayer=0 AND InternalOnly=0").fetchone()==(13,)
