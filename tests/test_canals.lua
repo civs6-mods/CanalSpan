@@ -204,6 +204,28 @@ for n=2,3 do
 end
 -- Real custom operation handler: valid human start, rejection without side
 -- effects for AI/inactive players/bad requests, duplicate and partial failure.
+do
+ local root=fixture(3,0)
+ local techKnown,civicKnown=false,false
+ native.PrereqTech='TECH_TEST_CANAL'
+ native.PrereqCivic='CIVIC_TEST_CANAL'
+ GameInfo.Technologies={TECH_TEST_CANAL={Index=41}}
+ GameInfo.Civics={CIVIC_TEST_CANAL={Index=17}}
+ Players[0].GetTechs=function()return {HasTech=function(_,i)return i==41 and techKnown end}end
+ Players[0].GetCulture=function()return {HasCivic=function(_,i)return i==17 and civicKnown end}end
+ local build={City=7,Anchor=root.index,Span=3,Direction=0}
+ for _,known in ipairs({{false,false},{true,false},{false,true}})do
+  techKnown,civicKnown=known[1],known[2]
+  assert(not CanalSpan.Find(city,root,3,0,false))
+  fire('CanalSpan_StartRoute',0,build)
+  assert(created==0 and root.district==-1)
+ end
+ techKnown,civicKnown=true,true
+ fire('CanalSpan_StartRoute',0,build)
+ assert(created==3)
+ native.PrereqTech,native.PrereqCivic=nil,nil
+ cases=cases+4
+end
 root,plan=fixture(3,0)
 local request={City=7,Anchor=root.index,Span=3,Direction=0}
 Players[0].IsHuman=function()return false end

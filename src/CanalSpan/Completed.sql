@@ -7,6 +7,7 @@ INSERT INTO Types(Type,Kind) VALUES('DISTRICT_CS_LONG_CANAL_SEGMENT','KIND_DISTR
 CREATE TEMP TABLE CS_CompletedDistrict AS SELECT * FROM Districts WHERE DistrictType='DISTRICT_CANAL';
 UPDATE CS_CompletedDistrict SET DistrictType='DISTRICT_CS_LONG_CANAL_SEGMENT',
  Name='LOC_CS_LONG_CANAL_NAME',Description='LOC_CS_LONG_CANAL_HELP',
+ PrereqTech=NULL,PrereqCivic=NULL,
  Cost=0,RequiresPopulation=0,OnePerCity=0,InternalOnly=0,MaxPerPlayer=0,
  TraitType=NULL,Maintenance=0,Appeal=0,Housing=0,Entertainment=0;
 INSERT INTO Districts SELECT * FROM CS_CompletedDistrict;
