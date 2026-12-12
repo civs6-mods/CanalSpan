@@ -46,4 +46,25 @@ assert(not Controls.PickerRoot.hidden and previewed==1)
 BuildRoute()
 assert(not ContextPtr.hidden and Controls.PickerRoot.hidden,'PopModal preserves endpoint context without input blocker')
 assert(ContextPtr.input(999,0)==false)
-print('CS_PICKER_PASS',4,'initial visibility, normal input, modal opening, modal closing')
+-- Switching routes replaces the entire warning. Cancelling cannot transmit consent.
+GameInfo={Features={[3]={Name='forest'}},Resources={[4]={Name='soybean'}},Improvements={[5]={Name='farm'}}}
+Map.GetPlotByIndex=function(i)return {GetX=function()return i end,GetY=function()return 0 end,
+ IsCity=function()return false end,GetDistrictType=function()return -1 end}end
+Locale.Lookup=function(k,...)return table.concat({k,...},' ')end
+local clean={Span=2,Direction=1,Start=9,Finish=12}
+local dirty={Span=3,Direction=1,Start=9,Finish=13,ClearanceKey='approved tiles',
+ Clearance={{Tile=1,Feature=3,Resource=-1,Improvement=-1},{Tile=3,Feature=-1,Resource=4,Improvement=5}}}
+local sent,cancelled=0,0
+local function open(choices)
+ LuaEvents.CanalSpan_OpenPlacementPicker.callback(city,choices,function()end,function(p,consent)
+  assert(p==dirty and consent==dirty.ClearanceKey);sent=sent+1;return true
+ end,function()cancelled=cancelled+1 end,function()end)
+end
+open({dirty,clean});BuildRoute();assert(sent==0)
+SelectRoute(1);assert(Controls.Feedback.text:find('LOC_CS_CLEAR_TILE 1 forest',1,true))
+assert(Controls.Feedback.text:find('LOC_CS_CLEAR_TILE 3 soybean / farm',1,true))
+assert(Controls.Build.text=='LOC_CS_CLEAR_BUILD')
+SelectRoute(2);assert(Controls.Feedback.text=='' and Controls.Build.text=='LOC_CS_BUILD')
+SelectRoute(1);ContextPtr.input(KeyEvents.KeyUp,Keys.VK_ESCAPE);assert(cancelled==1 and sent==0)
+open({dirty});assert(Controls.Build.text=='LOC_CS_CLEAR_BUILD');BuildRoute();assert(sent==1 and Controls.PickerRoot.hidden)
+print('CS_PICKER_PASS',8,'visibility, input, modal lifecycle, clearance summary, switching, cancel, consent')

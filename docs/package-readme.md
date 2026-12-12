@@ -1,4 +1,4 @@
-# CanalSpan · 自由运河 / Build Your Own Canals — 0.6.1 preview
+# CanalSpan · 自由运河 / Build Your Own Canals — 0.6.2 preview
 
 Requires Civilization VI: Gathering Storm. Single-player only. Pure Lua/SQL/UI mod; no DLL or external runtime.
 
@@ -8,9 +8,13 @@ Exit the game, extract the `CanalSpan` folder into your game's `Mods` directory,
 
 退出游戏，将 `CanalSpan` 文件夹放入游戏 `Mods` 目录，在额外内容中启用后开新局。更新时替换旧版本，不要同时保留相同 ID 的多个副本。
 
-Use the original Canal for one tile. Human players can choose Long Canal for a straight two- or three-tile route within one city's owned three-tile radius. Clear flat tiles and valid endpoints are required. Any segment pillaged damages the whole route; one repair project restores it. AI continues building ordinary one-tile canals.
+Use the original Canal for one tile. Human players can choose Long Canal for a straight two- or three-tile route across flat land within one city's owned three-tile radius. Both ends must reach water, a friendly city center or a completed, unpillaged canal. Pillaging any segment damages the whole route. One repair project restores it. AI continues building ordinary one-tile canals.
 
-单格使用原版「运河」，人类玩家可选「长运河」修建两格、三格直线工程，基础造价为原版运河的格数倍。路线须在同一城市已拥有的三环内，使用清空的平地与合法端点。任意一格被劫掠则全条受损，一个修复项目恢复全条。AI 仍建造原版单格。
+单格使用原版「运河」，人类玩家可选「长运河」修建两格、三格直线工程，基础造价为原版运河的格数倍。路线须是本城三环内已拥有的平地，两端连接水域、己方市中心或已完工且未受损的运河。任意一格被劫掠则全条受损，一个修复项目恢复全条。AI 仍建造原版单格。
+
+0.6.2 lists removable features, visible bonus resources and improvements by tile, starting at A. Choose **Clear and build** to remove all listed items without harvest yields. Going back leaves them intact. Feature removal still requires the appropriate technology. Luxury and strategic resources, other districts and wonders remain protected.
+
+0.6.2 会从 A 端开始逐格列出将移除的地貌、可见加成资源和改良设施。选择「确认移除并开工」后统一清除，不获得砍伐或收获收益。返回选址不会改变地块。移除地貌仍需相应科技，奢侈资源、战略资源、已有区域和奇观不能覆盖。
 
 0.6.1 lists a single Long Canal unlock in technology and civic panels.
 

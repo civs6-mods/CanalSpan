@@ -9,7 +9,7 @@ p = argparse.ArgumentParser()
 p.add_argument('--database', type=Path, help='Optional loaded Gathering Storm DebugGameplay.sqlite (read only)')
 p.add_argument('--lua', type=Path, default=ROOT/'node_modules/fengari-node-cli/src/lua-cli.js')
 p.add_argument('--report', type=Path)
-p.add_argument('--bridge', type=Path, help='Optional installed BridgeSpan v53 directory for the 24 adapter combinations')
+p.add_argument('--bridge', type=Path, help='Optional installed BridgeSpan v53 or v54 directory for the 24 adapter combinations')
 args = p.parse_args()
 report = {'lua': [], 'database': str(args.database) if args.database else None, 'files': {}, 'skipped': []}
 node = shutil.which('node')

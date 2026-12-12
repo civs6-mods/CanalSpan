@@ -9,7 +9,7 @@ parser.add_argument('--output', type=Path, default=ROOT/'dist')
 args = parser.parse_args()
 manifest = ET.parse(SOURCE/'CanalSpan.modinfo').getroot()
 version = json.loads((ROOT/'package.json').read_text(encoding='utf8'))['version']
-assert manifest.get('version') == '13' and version == '0.6.1-preview', 'Review release mapping when upgrading'
+assert manifest.get('version') == '14' and version == '0.6.2-preview', 'Review release mapping when upgrading'
 files = {}
 for name in ['CanalSpan.modinfo']+[e.text for e in manifest.findall('./Files/File')]:
     path = (SOURCE/name).resolve()

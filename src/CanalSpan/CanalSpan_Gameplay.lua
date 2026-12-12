@@ -28,6 +28,60 @@ local function RemoveWorksite(city,plan,index)
         assert(Map.GetPlotByIndex(index):GetDistrictType()==-1,"Canal worksite removal failed");
     end
 end
+-- This runs only inside the confirmed start operation. Do not call builder
+-- harvest commands: district placement does not pay chop or harvest yields.
+local function ClearSite(city,s)
+    local p=Map.GetPlotByIndex(s.Index);
+    if s.Improvement~=-1 then ImprovementBuilder.SetImprovementType(p,-1,city:GetOwner());end
+    if s.Resource~=-1 then
+        assert(p:GetImprovementType()==-1 and p:GetResourceType()==s.Resource
+            and p:GetResourceCount()==s.Count,"Resource changed");
+        ResourceBuilder.SetResourceType(p,-1);
+    end
+    if s.Feature~=-1 then
+        assert(p:GetImprovementType()==-1 and p:GetResourceType()==-1 and p:GetFeatureType()==s.Feature,"Feature changed");
+        TerrainBuilder.SetFeatureType(p,-1);
+    end
+    assert(C.Clear(p,city),"Canal site clearance failed");
+end
+
+-- Only undo the recorded changes of an unsuccessful start. Refuse to replace
+-- a different district, resource, improvement, or a new owner's property.
+local function RestoreSite(city,s)
+    local p=Map.GetPlotByIndex(s.Index);
+    assert(C.Belongs(p,city) and p:GetDistrictType()==-1 and p:GetWonderType()==-1,"Site occupied");
+    if s.Feature~=-1 then
+        if p:GetFeatureType()==-1 then TerrainBuilder.SetFeatureType(p,s.Feature);end
+        assert(p:GetFeatureType()==s.Feature,"Feature restore failed");
+    end
+    if s.Resource~=-1 then
+        if p:GetResourceType()==-1 then ResourceBuilder.SetResourceType(p,s.Resource,s.Count);end
+        assert(p:GetResourceType()==s.Resource and p:GetResourceCount()==s.Count,"Resource restore failed");
+    end
+    if s.Improvement~=-1 then
+        if p:GetImprovementType()==-1 then
+            ImprovementBuilder.SetImprovementType(p,s.Improvement,s.Owner);
+            if s.Pillaged and p:GetImprovementType()==s.Improvement then ImprovementBuilder.SetImprovementPillaged(p,true);end
+        end
+        assert(p:GetImprovementType()==s.Improvement and p:IsImprovementPillaged()==s.Pillaged,"Improvement restore failed");
+    end
+end
+local function UndoStart(city,key,plan)
+    local undo=plan.Restore;
+    assert(city:GetOwner()==undo.Owner,"Canal city changed hands");
+    for i=#plan.Plots,2,-1 do RemoveWorksite(city,plan,plan.Plots[i]);end
+    if undo.RootID and C.HasWorksite(city,plan) then
+        local root=CityManager.GetDistrictAt(Map.GetPlotByIndex(plan.Anchor));
+        if root and root:GetID()==undo.RootID then
+            CityManager.DestroyDistrict(root);
+            assert(not C.HasWorksite(city,plan),"Canal root removal failed");
+        end
+    end
+    for i=#undo.Tiles,1,-1 do
+        RestoreSite(city,undo.Tiles[i]);undo.Tiles[i]=nil;Save(city,key,plan);
+    end
+    Save(city,key,nil);
+end
 local function Block(city,key,plan,conversion)
     local player=Players[city:GetOwner()];
     if not plan.Blocked and player:IsHuman() and NotificationManager then
@@ -92,6 +146,7 @@ end
 
 local function Process(city,anchor,n,d)
     local key=tostring(anchor:GetIndex());local plan=C.Records(city)[key];
+    if plan and plan.Restore then UndoStart(city,key,plan);return;end
     if plan and plan.Conversion then
         if not Recover(city,key,plan) then Block(city,key,plan,true);return;end
     end
@@ -145,7 +200,7 @@ local function Retry(owner)
         for _,plan in pairs(C.Records(city))do pending[#pending+1]=plan;end
         for _,plan in ipairs(pending)do
             local anchor=Map.GetPlotByIndex(plan.Anchor);
-            if anchor and (plan.Conversion or C.HasWorksite(city,plan)) then
+            if anchor and (plan.Restore or plan.Conversion or C.HasWorksite(city,plan)) then
                 Run(city,anchor,plan.Span,plan.Direction);
             elseif plan.Worksites then
                 -- A removed/replaced root must not leave invisible reservations.
@@ -159,6 +214,50 @@ local function Retry(owner)
         end
     end
 end
+-- Require every tile of a destructive start to have its actual worksite
+-- before committing. On failure a saved undo record can only restore land.
+local function StartWithClearance(city,key,plan,row)
+    local changes=plan.Clearance;
+    plan.Clearance=nil;plan.ClearanceKey=nil;
+    local undo={Owner=city:GetOwner(),Tiles={}};plan.Restore=undo;
+    local anchor=Map.GetPlotByIndex(plan.Anchor);
+    local ok,err=pcall(function()
+        for _,s in ipairs(changes)do
+            -- Another mod's removal callback can change a later tile.
+            assert(C.StillMatches(city,s,row.Index),"Canal site changed");
+            undo.Tiles[#undo.Tiles+1]=s;Save(city,key,plan);
+            ClearSite(city,s);
+        end
+        assert(C.Clear(anchor,city) and C.SameRoute(plan,C.Find(city,anchor,plan.Span,plan.Direction,true)),
+            "Canal route changed during clearance");
+        undo.RootAttempted=true;
+        city:GetBuildQueue():CreateIncompleteDistrict(row.Index,plan.Anchor,0);
+        assert(C.HasWorksite(city,plan),"Canal root creation failed");
+        undo.RootID=CityManager.GetDistrictAt(Map.GetPlotByIndex(plan.Anchor)):GetID();
+        Worksites(city,key,plan);
+        for i=2,#plan.Plots do
+            assert(C.OwnWorksite(city,plan,plan.Plots[i]),"Canal segment creation failed");
+        end
+        plan.Restore=nil;Save(city,key,plan);
+    end);
+    if ok then return;end
+    print("[CanalSpan] Rolling back canal start",tostring(err));
+    -- A native method can place a district before throwing.
+    plan.Restore=undo;
+    if not undo.RootID and undo.RootAttempted and C.HasWorksite(city,plan) then
+        local root=CityManager.GetDistrictAt(Map.GetPlotByIndex(plan.Anchor));
+        if root then undo.RootID=root:GetID();end
+    end
+    -- Freeze partial helper identities too, so a delayed retry cannot remove
+    -- a replacement with the same type but a different district ID.
+    for i=2,#plan.Plots do
+        local index=plan.Plots[i];
+        if C.OwnWorksite(city,plan,index) then
+            plan.Worksites[tostring(index)].ID=CityManager.GetDistrictAt(Map.GetPlotByIndex(index)):GetID();
+        elseif plan.Worksites then plan.Worksites[tostring(index)]=nil;end
+    end
+    Save(city,key,plan);UndoStart(city,key,plan);
+end
 -- New native starts are disabled in SQL. Only an explicit human UI request
 -- may place a zero-progress root; the following BUILD operation uses the
 -- ordinary production queue (including its insertion mode and full cost).
@@ -170,8 +269,15 @@ local function StartRoute(owner,args)
     local cities=player:GetCities();local city=cities and cities:FindID(args.City);
     local anchor=Map.GetPlotByIndex(args.Anchor);
     local plan=C.Find(city,anchor,args.Span,args.Direction,false);if not plan then return;end
+    if plan.ClearanceKey~=args.ConfirmedClearance then return;end
     local key=tostring(plan.Anchor);local row=C.Type(plan.Span,plan.Direction);
     busy=true;
+    if plan.Clearance then
+        local ok,err=pcall(StartWithClearance,city,key,plan,row);
+        busy=false;
+        if not ok then print("[CanalSpan] Land restoration pending",tostring(err));end
+        return;
+    end
     local ok,err=pcall(function()Save(city,key,plan);city:GetBuildQueue():CreateIncompleteDistrict(row.Index,plan.Anchor,0);end);
     busy=false;
     -- The native API can return false after successfully placing the district.
@@ -186,4 +292,4 @@ Events.DistrictBuildProgressChanged.Add(Changed);
 Events.PlayerTurnActivated.Add(Retry);
 Events.LoadGameViewStateDone.Add(function()for owner=0,63 do if Players[owner]then Retry(owner);end end end);
 include("CanalSpan_Engineering");
-print("[CanalSpan] 0.6.0 independent long-canal construction loaded");
+print("[CanalSpan] 0.6.2 independent long-canal construction loaded");
