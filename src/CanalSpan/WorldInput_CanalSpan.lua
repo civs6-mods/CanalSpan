@@ -67,16 +67,19 @@ local function currentCity(city)
     local selected=selection();
     return UI.GetInterfaceMode()==InterfaceModeTypes.DISTRICT_PLACEMENT and selected and selected:GetOwner()==city:GetOwner() and selected:GetID()==city:GetID();
 end
-local function submit(city,plan)
+local function submit(city,plan,confirmed)
     if not currentCity(city) then return false,Locale.Lookup("LOC_CS_SELECTION_CHANGED");end
     local fresh=C.Find(city,Map.GetPlotByIndex(plan.Anchor),plan.Span,plan.Direction,false);
-    if not fresh or not C.SameRoute(fresh,plan) then return false,Locale.Lookup("LOC_CS_ROUTE_CHANGED");end
+    if not fresh or not C.SameRoute(fresh,plan) or fresh.ClearanceKey~=confirmed then
+        return false,Locale.Lookup("LOC_CS_ROUTE_CHANGED");
+    end
     local operation=params(fresh);
     -- Same-player operations are processed in submission order. The gameplay
     -- handler validates ownership, human control, turn and the entire route.
     -- A rejected start leaves no root, so the native BUILD is also rejected.
     UI.RequestPlayerOperation(city:GetOwner(),PlayerOperations.EXECUTE_SCRIPT,
-        {OnStart="CanalSpan_StartRoute",City=city:GetID(),Anchor=fresh.Anchor,Span=fresh.Span,Direction=fresh.Direction});
+        {OnStart="CanalSpan_StartRoute",City=city:GetID(),Anchor=fresh.Anchor,Span=fresh.Span,
+         Direction=fresh.Direction,ConfirmedClearance=confirmed});
     CityManager.RequestOperation(city,CityOperationTypes.BUILD,operation);
     release();ExitPlacementMode();return true;
 end
@@ -94,7 +97,7 @@ function ConfirmPlaceDistrict(...)
         return a.Anchor<b.Anchor;
     end);
     locked=true;clear();UILens.ClearLayerHexes(layer);
-    LuaEvents.CanalSpan_OpenPlacementPicker(city,plans,highlight,function(plan)return submit(city,plan);end,
+    LuaEvents.CanalSpan_OpenPlacementPicker(city,plans,highlight,function(plan,confirmed)return submit(city,plan,confirmed);end,
         function()release();if currentCity(city) then RealizePlotArtForDistrictPlacement();end end,
         function()release();ExitPlacementMode(true);end);
 end

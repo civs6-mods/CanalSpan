@@ -6,7 +6,7 @@ local queue={CanProduce=function()error('native eligibility must stay untouched'
  HasBeenPlaced=function(_,h)return h==3 end,GetDistrictCost=function()return 162 end,GetTurnsLeft=function()return 12 end}
 local city={GetBuildQueue=function()return queue end}
 GameConfiguration={IsAnyMultiplayer=function()return multi end};Locale={Lookup=function(k)return 'translated:'..k end}
-CanalSpan={CanPlan=function()return human end,PreviewCost=function()return 162 end,PreviewTurns=function(_,span)return 12*span end,Ready=function()return ready end,Entry=function()return entry end,
+CanalSpan={CanPlan=function()return human end,CongressBlocked=function()return false end,PreviewCost=function()return 162 end,PreviewTurns=function(_,span)return 12*span end,Ready=function()return ready end,Entry=function()return entry end,
  Visit=function()visits=visits+1;return route end,Decode=function(n)return n:match('^DISTRICT_CS_CANAL_')end}
 function include(n)assert(loadfile(source..n..'.lua'))()end
 function GetDataHelper(...)calls=calls+1;if fail then error(fail,0)end;return raw,... end

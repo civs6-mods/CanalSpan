@@ -3,10 +3,12 @@
   <LocalizedText>
     <Row Tag="LOC_CS_LONG_CANAL_NAME" Language="zh_Hans_CN"><Text>长运河</Text></Row>
     <Row Tag="LOC_CS_LONG_CANAL_NAME" Language="en_US"><Text>Long Canal</Text></Row>
-    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="zh_Hans_CN"><Text>仅人类玩家可新建。选择两格或三格的直线路线，作为一条工程建造、受损和修复。造价按格数计算，界面显示预估生产力，最终以生产队列为准。原版单格运河保持独立。</Text></Row>
-    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="en_US"><Text>New construction is available to human players only. Choose a straight two- or three-tile route, built, pillaged and repaired as one project. Cost scales with length; the picker estimates production; the actual production queue is authoritative. The standard one-tile Canal remains separate.</Text></Row>
+    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="zh_Hans_CN"><Text>仅人类玩家可新建。选择两格或三格的直线平地，整条建造、受损和修复。确认开工可一并移除允许清除的地貌、加成资源和改良设施，不获得收获收益。造价按格数计算，以生产队列为准。原版单格运河保持独立。</Text></Row>
+    <Row Tag="LOC_CS_LONG_CANAL_HELP" Language="en_US"><Text>Human players can build, pillage and repair a straight two- or three-tile canal as one project. Confirm construction to remove eligible features, bonus resources and improvements without harvest yields. Cost scales with length and the production queue determines the final cost. The standard one-tile Canal remains separate.</Text></Row>
     <Row Tag="LOC_CS_NO_ROUTE" Language="zh_Hans_CN"><Text>本城暂无合法的两格或三格运河路线。</Text></Row>
     <Row Tag="LOC_CS_NO_ROUTE" Language="en_US"><Text>This city has no valid two- or three-tile canal route.</Text></Row>
+    <Row Tag="LOC_CS_CONGRESS" Language="zh_Hans_CN"><Text>世界议会正在开会，请在会议结束后开工。</Text></Row>
+    <Row Tag="LOC_CS_CONGRESS" Language="en_US"><Text>Wait for the World Congress session to end before starting construction.</Text></Row>
     <Row Tag="LOC_CS_WORKSITE_NAME" Language="zh_Hans_CN"><Text>运河施工段</Text></Row>
     <Row Tag="LOC_CS_WORKSITE_NAME" Language="en_US"><Text>Canal worksite segment</Text></Row>
     <Row Tag="LOC_CS_RECOVERY_TITLE" Language="zh_Hans_CN"><Text>运河完工转换等待重试</Text></Row>
@@ -15,6 +17,12 @@
     <Row Tag="LOC_CS_RECOVERY_BODY" Language="en_US"><Text>The waterway could not be completed. The paid worksite is being restored. Its route and production record are retained for an automatic retry next turn.</Text></Row>
     <Row Tag="LOC_CS_BUILD" Language="zh_Hans_CN"><Text>修建运河</Text></Row>
     <Row Tag="LOC_CS_BUILD" Language="en_US"><Text>Build Canal</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_PROMPT" Language="zh_Hans_CN"><Text>[COLOR_Red]是否移除以下内容并开工？[ENDCOLOR][NEWLINE]从 A 端起算，移除后无收获收益。</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_PROMPT" Language="en_US"><Text>[COLOR_Red]Remove these items and build?[ENDCOLOR][NEWLINE]Tiles from A. No harvest yields.</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_TILE" Language="zh_Hans_CN"><Text>第 {1_Num} 格　{2_Items}</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_TILE" Language="en_US"><Text>Tile {1_Num} · {2_Items}</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_BUILD" Language="zh_Hans_CN"><Text>确认移除并开工</Text></Row>
+    <Row Tag="LOC_CS_CLEAR_BUILD" Language="en_US"><Text>Clear and build</Text></Row>
     <Row Tag="LOC_CS_BACK" Language="zh_Hans_CN"><Text>返回选址</Text></Row>
     <Row Tag="LOC_CS_BACK" Language="en_US"><Text>Back to map</Text></Row>
     <Row Tag="LOC_CS_KEYS" Language="zh_Hans_CN"><Text>Esc / 右键返回；↑↓选择路线</Text></Row>
@@ -84,10 +92,10 @@
       <Text>Excavates the selected route into an independent Long Canal. Production scales with length.</Text>
     </Row>
     <Row Tag="LOC_CS_PANEL_HELP" Language="zh_Hans_CN">
-      <Text>支持 1～3 格直线运河。点击高亮陆地预览整段。扩展段须为本城三环内无资源、地貌或改良的平地；两端连接水域、己方城市或已完工运河。</Text>
+      <Text>点击高亮陆地预览整段。长运河须为本城三环内的直线平地，两端连接水域、己方城市或已完工运河。开工前可确认移除地貌、加成资源和改良设施。</Text>
     </Row>
     <Row Tag="LOC_CS_PANEL_HELP" Language="en_US">
-      <Text>Supports straight canals of 1–3 tiles. Click highlighted land to preview the route. Extensions require clear, resource-free flat land owned by this city within three tiles; connect water, friendly cities or completed canals.</Text>
+      <Text>Preview a straight route across flat land owned by this city within three tiles. Connect water, friendly cities or completed canals. Confirm removal of eligible features, bonus resources and improvements before construction.</Text>
     </Row>
     <Row Tag="LOC_CS_CONFIRM_TITLE" Language="zh_Hans_CN">
       <Text>修建 {1_Num} 格运河</Text>

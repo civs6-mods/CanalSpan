@@ -49,7 +49,7 @@ local function filterDistricts(city,queue,items,combined,canExtend)
     if C.CanPlan(city) and C.Ready(city) then
         local row=C.Entry();local enabled=canExtend();
         local tip=Locale.Lookup("LOC_CS_LONG_CANAL_HELP");
-        local reason=enabled and "" or Locale.Lookup("LOC_CS_NO_ROUTE");
+        local reason=enabled and "" or Locale.Lookup(C.CongressBlocked(city) and "LOC_CS_CONGRESS" or "LOC_CS_NO_ROUTE");
         local cost=C.PreviewCost(city,2);local turns=C.PreviewTurns(city,2);
         visible[#visible+1]={Type=row.DistrictType,Name=row.Name,Hash=row.Hash,Kind="KIND_DISTRICT",
             IsDistrict=true,RequiresPlacement=true,OnePerCity=false,BasicType=row.DistrictType,Buildings={},Turns=turns,

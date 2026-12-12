@@ -41,6 +41,18 @@ local function layout()
     Controls.Panel:SetSizeY(y+104);
     Controls.Panel:ReprocessAnchoring();
 end
+local function clearanceText(plan)
+    if not plan.Clearance then return plan.Warning or "";end
+    local lines={Locale.Lookup("LOC_CS_CLEAR_PROMPT")};
+    for _,change in ipairs(plan.Clearance)do
+        local names={};
+        if change.Feature~=-1 then names[#names+1]=Locale.Lookup(GameInfo.Features[change.Feature].Name);end
+        if change.Resource~=-1 then names[#names+1]=Locale.Lookup(GameInfo.Resources[change.Resource].Name);end
+        if change.Improvement~=-1 then names[#names+1]=Locale.Lookup(GameInfo.Improvements[change.Improvement].Name);end
+        lines[#lines+1]=Locale.Lookup("LOC_CS_CLEAR_TILE",change.Tile,table.concat(names," / "));
+    end
+    return table.concat(lines,"[NEWLINE]");
+end
 local function renderInfo(plan)
     if not session then return;end
     if plan.Native then Controls.Connection:SetText(Locale.Lookup("LOC_CS_NATIVE_CONNECTION"));
@@ -48,7 +60,8 @@ local function renderInfo(plan)
     Controls.Cost:SetText(Locale.Lookup("LOC_CS_TOTAL_COST",plan.Span,C.PreviewCost(session.city,plan.Span)));
     local ok,turns=pcall(function()return C.PreviewTurns(session.city,plan.Span);end);
     Controls.Turns:SetText(Locale.Lookup(ok and type(turns)=="number" and turns>0 and turns<9999 and "LOC_CS_TURNS" or "LOC_CS_TURNS_UNKNOWN",turns or 0));
-    Controls.Feedback:SetText(plan.Warning or "");
+    Controls.Feedback:SetText(clearanceText(plan));
+    Controls.Build:SetText(Locale.Lookup(plan.Clearance and "LOC_CS_CLEAR_BUILD" or "LOC_CS_BUILD"));
     Controls.Hint:SetText(Locale.Lookup(session.selected and "LOC_CS_SELECTED" or "LOC_CS_SELECT_HELP"));
     Controls.Build:SetDisabled(session.selected==nil);
     layout();
@@ -70,9 +83,11 @@ function SelectRoute(index)
 end
 function BuildRoute()
     if not session or not session.selected then return;end
-    local current=session;local ok,reason=current.accept(current.choices[current.selected]);
+    local current=session;local plan=current.choices[current.selected];
+    local ok,reason=current.accept(plan,plan.ClearanceKey);
     if ok then hide();else
         Controls.Feedback:SetText(reason or Locale.Lookup("LOC_CS_ROUTE_CHANGED"));
+        current.selected=nil;Controls.Build:SetDisabled(true);
         layout();UI.PlaySound("Play_UI_Error");
     end
 end

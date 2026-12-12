@@ -20,6 +20,10 @@ local function at(x,y)
  local p={x=x,y=y,index=(x+20)*50+y+20,owner=0,water=false,hills=false,feature=-1,resource=-1,improvement=-1,district=-1,wonder=-1,terrain=0,complete=false,pillaged=false}
  for name,field in pairs({GetX='x',GetY='y',GetIndex='index',GetOwner='owner',IsWater='water',IsHills='hills',GetResourceType='resource',GetFeatureType='feature',GetImprovementType='improvement',GetDistrictType='district',GetWonderType='wonder',GetTerrainType='terrain'})do local f=field;p[name]=function(s)return s[f]end end
  p.IsMountain=function()return false end;p.IsNaturalWonder=p.IsMountain;p.IsCity=function(s)return s.isCity or false end
+ p.CanHaveDistrict=function(s,kind,owner,id)return not s.noBuild and owner==0 and id==7 and districts[kind]~=nil end
+ p.GetResourceCount=function(s)return s.resource~=-1 and (s.count or 1) or 0 end
+ p.GetImprovementOwner=function(s)return s.improvementOwner or s.owner end
+ p.IsImprovementPillaged=function(s)return s.damaged or false end
  grid[k]=p;return p
 end
 Map={GetPlot=at,GetAdjacentPlot=function(x,y,d)return at(x+delta[d+1][1],y+delta[d+1][2])end,
@@ -204,6 +208,28 @@ for n=2,3 do
 end
 -- Real custom operation handler: valid human start, rejection without side
 -- effects for AI/inactive players/bad requests, duplicate and partial failure.
+do
+ local root=fixture(3,0)
+ local techKnown,civicKnown=false,false
+ native.PrereqTech='TECH_TEST_CANAL'
+ native.PrereqCivic='CIVIC_TEST_CANAL'
+ GameInfo.Technologies={TECH_TEST_CANAL={Index=41}}
+ GameInfo.Civics={CIVIC_TEST_CANAL={Index=17}}
+ Players[0].GetTechs=function()return {HasTech=function(_,i)return i==41 and techKnown end}end
+ Players[0].GetCulture=function()return {HasCivic=function(_,i)return i==17 and civicKnown end}end
+ local build={City=7,Anchor=root.index,Span=3,Direction=0}
+ for _,known in ipairs({{false,false},{true,false},{false,true}})do
+  techKnown,civicKnown=known[1],known[2]
+  assert(not CanalSpan.Find(city,root,3,0,false))
+  fire('CanalSpan_StartRoute',0,build)
+  assert(created==0 and root.district==-1)
+ end
+ techKnown,civicKnown=true,true
+ fire('CanalSpan_StartRoute',0,build)
+ assert(created==3)
+ native.PrereqTech,native.PrereqCivic=nil,nil
+ cases=cases+4
+end
 root,plan=fixture(3,0)
 local request={City=7,Anchor=root.index,Span=3,Direction=0}
 Players[0].IsHuman=function()return false end
@@ -242,5 +268,110 @@ finish(root);local saved=CanalSpan.Records(city)[tostring(root.index)];assert(sa
 local middle=Map.GetPlotByIndex(plan.Plots[2]);middle.district=1;fail=nil
 reload();fire('PlayerTurnActivated',0);assert(middle.district==1 and root.complete)
 middle.district=-1;fire('PlayerTurnActivated',0);completed(plan);cases=cases+1
+-- Explicit clearance of bonus resources, removable features and improvements.
+do
+ local known,visible=true,true
+ GameInfo.Features={[3]={FeatureType='FEATURE_FOREST',Removable=true,RemoveTech='TECH_MINING'},
+  [4]={FeatureType='FEATURE_FLOODPLAINS'},[5]={FeatureType='FEATURE_JUNGLE',Removable=true,RemoveTech='TECH_BRONZE_WORKING'},
+  [6]={FeatureType='FEATURE_HD_SWAMP',Removable=true,RemoveTech='TECH_IRRIGATION'},
+  [7]={Removable=true,NaturalWonder=true},[8]={FeatureType='FEATURE_ICE'}}
+ GameInfo.Features_XP2={FEATURE_FLOODPLAINS={ValidDistrictPlacement=true}}
+ GameInfo.Resources={[3]={ResourceClassType='RESOURCECLASS_BONUS',Hash=34,ResourceType='RESOURCE_C_SOYBEAN'},
+  [4]={ResourceClassType='RESOURCECLASS_LUXURY'},[5]={ResourceClassType='RESOURCECLASS_STRATEGIC'},
+  [6]={ResourceClassType='RESOURCECLASS_ARTIFACT'}}
+ GameInfo.Improvements={[3]={Removable=true},[4]={Removable=false},[5]={Removable=true,Goody=true}}
+ GameInfo.Technologies={TECH_MINING={Index=23},TECH_BRONZE_WORKING={Index=24},TECH_IRRIGATION={Index=25}}
+ Players[0].GetResources=function()return {IsResourceVisible=function(_,hash)assert(hash==34);return visible end}end
+ Players[0].GetTechs=function()return {HasTech=function(_,tech)return known or tech~=23 end}end
+ local mutations=0
+ ImprovementBuilder={SetImprovementType=function(p,kind,owner)mutations=mutations+1;p.improvement=kind;p.improvementOwner=owner;p.damaged=false end,
+  SetImprovementPillaged=function(p,value)p.damaged=value end}
+ ResourceBuilder={SetResourceType=function(p,kind,count)mutations=mutations+1;p.resource=kind;p.count=count or 0 end}
+ TerrainBuilder={SetFeatureType=function(p,kind)mutations=mutations+1;p.feature=kind end}
+ local function setup(n,d)
+  local a,base=fixture(n,d);local b=Map.GetPlotByIndex(base.Plots[2]);a.feature=3
+  b.resource=3;b.count=2;b.improvement=3;b.damaged=true
+  if n==3 then Map.GetPlotByIndex(base.Plots[3]).feature=6 end
+  local fresh=assert(CanalSpan.Find(city,a,n,d,false))
+  assert(fresh.ClearanceKey and #fresh.Clearance==n and fresh.Clearance[2].Tile==2)
+  assert(not CanalSpan.SameRoute(fresh,base) and not CanalSpan.Clear(b,city))
+  local req={City=7,Anchor=a.index,Span=n,Direction=d,ConfirmedClearance=fresh.ClearanceKey}
+  mutations=0;return a,b,fresh,req
+ end
+ local function submit(req)fire('CanalSpan_StartRoute',0,req)end
+ for n=2,3 do for d=0,5 do
+  local a,b,p,req=setup(n,d)
+  assert(CanalSpan.Visit(city) and mutations==0)
+  submit(req);assert(created==n and a.feature==-1 and b.improvement==-1 and b.resource==-1)
+  local saved=CanalSpan.Records(city)[tostring(a.index)]
+  assert(saved and not saved.Clearance and not saved.ClearanceKey and not saved.Restore)
+  local count=mutations;submit(req);assert(mutations==count)
+  reload();fire('LoadGameViewStateDone');finish(a);completed(p);assert(mutations==count);cases=cases+1
+ end end
+ local a,b,p,req=setup(3,0)
+ -- World Congress accepts player scripts while native city orders are locked.
+ Game.GetWorldCongress=function()return {IsInSession=function()return true end}end
+ assert(not CanalSpan.Visit(city));submit(req);Game.GetWorldCongress=nil
+ EndTurnBlockingTypes={ENDTURN_BLOCKING_WORLD_CONGRESS_SESSION=55}
+ NotificationManager.GetFirstEndTurnBlocking=function()return 55 end
+ submit(req);assert(created==0 and mutations==0 and next(CanalSpan.Records(city))==nil)
+ EndTurnBlockingTypes=nil;NotificationManager.GetFirstEndTurnBlocking=nil;cases=cases+1
+ local key=req.ConfirmedClearance
+ req.ConfirmedClearance=nil;submit(req);req.ConfirmedClearance='yes';submit(req);req.ConfirmedClearance=key
+ known=false;submit(req);known=true;visible=false;submit(req);visible=true
+ b.noBuild=true;submit(req);b.noBuild=false
+ for _,test in ipairs({{a,'feature',5},{a,'feature',7},{a,'feature',8},{b,'resource',4},{b,'resource',5},
+   {b,'resource',6},{b,'improvement',4},{b,'improvement',5},{b,'count',1},{b,'damaged',false},{b,'owner',1},
+   {b,'district',42},{b,'wonder',1},{b,'improvement',-1}})do
+  local plot,field,value=table.unpack(test);local old=plot[field];plot[field]=value
+  submit(req);assert(mutations==0 and created==0 and next(CanalSpan.Records(city))==nil);plot[field]=old
+ end
+ local outlet=Map.GetPlotByIndex(p.Finish);outlet.water=false;outlet.district=11
+ assert(not CanalSpan.Find(city,a,3,0,false));submit(req);assert(mutations==0 and created==0)
+ cases=cases+1
+ -- Non-removable features explicitly permitted under districts stay in place.
+ a,p=fixture(2,0);a.feature=4;b=Map.GetPlotByIndex(p.Plots[2]);b.feature=5
+ local wet=assert(CanalSpan.Find(city,a,2,0,false));assert(#wet.Clearance==1 and wet.Clearance[1].Tile==2)
+ submit({City=7,Anchor=a.index,Span=2,Direction=0,ConfirmedClearance=wet.ClearanceKey})
+ finish(a);completed(p);assert(a.feature==4 and b.feature==-1);cases=cases+1
+ -- New obstructions during construction are never another permission to clear.
+ a,b,p,req=setup(2,0);submit(req);b.feature=3;local count=mutations
+ finish(a);reload();fire('PlayerTurnActivated',0);assert(b.feature==3 and mutations==count and notifications==1)
+ b.feature=-1;fire('PlayerTurnActivated',0);completed(p);cases=cases+1
+ for _,stage in ipairs({'before','after'})do for j=1,3 do
+  a,b,p,req=setup(3,0);fail=function(s,_,index)return s==stage and index==p.Plots[j] end
+  submit(req)
+  assert(a.feature==3 and b.resource==3 and b.count==2 and b.improvement==3 and b.damaged)
+  assert(Map.GetPlotByIndex(p.Plots[3]).feature==6 and next(CanalSpan.Records(city))==nil)
+  for _,index in ipairs(p.Plots)do assert(Map.GetPlotByIndex(index).district==-1) end;cases=cases+1
+ end end
+ -- An API silently refusing removal must abort and restore earlier changes.
+ a,b,p,req=setup(3,0);local setter=ResourceBuilder.SetResourceType
+ ResourceBuilder.SetResourceType=function()end;submit(req);ResourceBuilder.SetResourceType=setter
+ assert(a.feature==3 and b.resource==3 and b.improvement==3 and b.damaged and created==0)
+ assert(next(CanalSpan.Records(city))==nil);cases=cases+1
+ -- A synchronous callback changes a later resource after the initial preflight.
+ a,b,p,req=setup(3,0);local setFeature=TerrainBuilder.SetFeatureType
+ TerrainBuilder.SetFeatureType=function(plot,kind)
+  setFeature(plot,kind);if plot==a and kind==-1 then b.resource=5 end
+ end
+ submit(req);TerrainBuilder.SetFeatureType=setFeature
+ assert(created==0 and a.feature==3 and b.resource==5 and b.improvement==3 and b.damaged)
+ assert(next(CanalSpan.Records(city))==nil);cases=cases+1
+ -- A newly occupied outlet invalidates the entire route even after clearance.
+ a,b,p,req=setup(3,0);outlet=Map.GetPlotByIndex(p.Finish)
+ TerrainBuilder.SetFeatureType=function(plot,kind)
+  setFeature(plot,kind);if plot.index==p.Plots[3] and kind==-1 then outlet.water=false;outlet.district=11 end
+ end
+ submit(req);TerrainBuilder.SetFeatureType=setFeature
+ assert(created==0 and a.feature==3 and b.resource==3 and b.improvement==3 and b.damaged and outlet.district==11)
+ assert(next(CanalSpan.Records(city))==nil);cases=cases+1
+ -- Retry a failed undo after reloading without replaying any clearance.
+ a,b,p,req=setup(3,0);fail=function(s,_,index)return s=='destroy' or (s=='after' and index==p.Plots[3])end
+ submit(req);assert(CanalSpan.Records(city)[tostring(a.index)].Restore)
+ assert(CanalSpan.Reserved(city,b.index));fail=nil;reload();fire('LoadGameViewStateDone')
+ assert(a.feature==3 and b.resource==3 and b.improvement==3 and b.damaged and not CanalSpan.Reserved(city,b.index))
+ assert(a.district==-1 and b.district==-1 and next(CanalSpan.Records(city))==nil);cases=cases+1
+end
 print('CS_MATRIX_PASS',matrix,'endpoint combinations',recoveryMatrix,'conversion failure points')
 print('CS_TESTS_PASS',cases,'geometry, obstruction, rollback, reload, native and multiplayer cases')
