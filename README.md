@@ -1,5 +1,7 @@
 # CanalSpan · Build Your Own Canals
 
+[![Current Steam Workshop subscribers and public rating](https://raw.githubusercontent.com/civs6-mods/.github/main/assets/workshop/CanalSpan.en.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) [![Latest release](https://img.shields.io/github/v/release/civs6-mods/CanalSpan?include_prereleases&sort=date&label=Latest%20release&color=2563a1)](https://github.com/civs6-mods/CanalSpan/releases) [![GitHub downloads](https://img.shields.io/github/downloads-pre/civs6-mods/CanalSpan/total?label=GitHub%20downloads&color=08765f)](https://github.com/civs6-mods/CanalSpan/releases)
+
 **English** · [简体中文](README.zh-CN.md) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [Download 0.6.2](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.2-preview/CanalSpan-0.6.2-preview.zip) · [Issues](https://github.com/civs6-mods/CanalSpan/issues)
 
 **Connect waterways across two or three land tiles in Civilization VI.** Choose a straight route, build it through city production, and manage the completed canal as one construction and repair project.
