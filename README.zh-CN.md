@@ -1,5 +1,7 @@
 # 自由运河 · CanalSpan
 
+[![Steam 创意工坊当前订阅人数及公开评分](https://raw.githubusercontent.com/civs6-mods/.github/main/assets/workshop/CanalSpan.zh-CN.svg)](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) [![最新版本](https://img.shields.io/github/v/release/civs6-mods/CanalSpan?include_prereleases&sort=date&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2563a1)](https://github.com/civs6-mods/CanalSpan/releases) [![GitHub 下载量](https://img.shields.io/github/downloads-pre/civs6-mods/CanalSpan/total?label=GitHub%20%E4%B8%8B%E8%BD%BD%E9%87%8F&color=08765f)](https://github.com/civs6-mods/CanalSpan/releases)
+
 [English](README.md) · **简体中文** · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3853899614) · [下载 0.6.2](https://github.com/civs6-mods/CanalSpan/releases/download/v0.6.2-preview/CanalSpan-0.6.2-preview.zip) · [问题反馈](https://github.com/civs6-mods/CanalSpan/issues)
 
 **在《文明 VI》中修建跨越两格、三格陆地的运河。** 选好直线路线，交给城市生产，把整条运河作为一个工程建造和修复。
